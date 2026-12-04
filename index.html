@@ -9,11 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
 /* VOICE  trò chơi ấm áp, dễ thương, cho mọi lứa tuổi
-   IDEA   một ngôi nhà búp bê cắt ngang: mái ngói, 4 phòng, sảnh lễ tân có người tí hon xếp hàng
-   PICTURE chính ngôi nhà là bức tranh, chiếm gần hết màn hình đầu, phòng vẽ bằng SVG theo cấp nội thất
+   IDEA   một ngôi nhà búp bê cắt ngang lớn dần: mái ngói, mái Thái rồi lâu đài, có cầu thang, sảnh lễ tân và góc dịch vụ
+   PICTURE chính ngôi nhà là bức tranh, phòng và máy dịch vụ vẽ bằng SVG theo cấp nâng cấp
    COLOUR nền trời xanh nhạt, khung gỗ ấm, giấy dán tường pastel, điểm nhấn san hô
-   TYPE   Baloo 2 cho tiêu đề và số, Nunito cho chữ, Dancing Script cho chữ ký hợp đồng
-   LAYOUT máy tính: nhà bên trái, cột việc cần làm và nhật ký bên phải; điện thoại: thanh trên, nhà, rồi cột phụ */
+   TYPE   Baloo 2 cho tiêu đề và số, Nunito cho chữ, Dancing Script cho chữ ký
+   LAYOUT máy tính: nhà bên trái, cột thuế, quảng cáo, nhật ký bên phải; điện thoại: thanh trên, nhà, nút công cụ, cột phụ */
 :root{color-scheme:light;--sky:#c4e6ea;--grass:#94cf86;--wood:#b8794a;--wood2:#8f5634;--cream:#fff7ec;--ink:#3b2a20;--soft:#7a6252;--coral:#ff7a59;--coral2:#e2583a;--mint:#5fb98a;--line:#ead9c4}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -27,29 +27,47 @@ button{font:inherit;color:inherit}
 .date{flex-direction:column;align-items:stretch;gap:2px;padding:3px 12px 5px}
 .date .bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.date .bar i{display:block;height:100%;background:var(--coral)}
 .stars{color:#f2b134;letter-spacing:1px}.stars b{color:#e3d3bf;font-weight:800}
-.ib{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}
+.ib{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
 .ib svg{width:22px;height:22px}
 .ib:hover,.btn:hover{filter:brightness(.97)}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:14px max(16px,3vw) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 310px;align-items:start}}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
 .hint{background:#fff;border-radius:14px;padding:10px 14px;font-weight:700;display:flex;gap:10px;align-items:center;border:2px solid var(--line);max-width:720px;margin:0 auto 10px;width:100%}
 .hint svg{flex:none;width:26px;height:26px}
+.goal{max-width:720px;margin:-2px auto 10px;width:100%;background:#ffe8df;border:2px solid #ffc9b6;border-radius:14px;padding:8px 14px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.goal b{color:var(--coral2)}.goal .rw{margin-left:auto;font-weight:800;white-space:nowrap;color:#2f8a5c}
+.gbar{flex-basis:100%;height:6px;background:#fff;border-radius:3px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--coral)}
 .house{max-width:720px;margin:0 auto;width:100%}
-.roof{position:relative;height:84px;clip-path:polygon(0 100%,13% 0,87% 0,100% 100%);background:repeating-linear-gradient(90deg,#d9644a 0 22px,#c4533b 22px 24px),#d9644a;display:grid;place-items:center}
-.roof::after{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:#a7432f}
-.sign{position:relative;z-index:1;background:var(--cream);border:3px solid var(--wood2);border-radius:12px;padding:0 18px;font:800 clamp(20px,4vw,28px)/1.35 "Baloo 2",sans-serif;color:var(--wood2);margin-bottom:6px}
-.frame{background:var(--wood);margin:0 4%;padding:8px;display:grid;gap:8px;box-shadow:inset 0 -6px 0 #0001}
+.roofwrap{position:relative}
+.roofwrap svg{display:block;width:100%;height:auto}
+.sign{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:1;background:var(--cream);border:3px solid var(--wood2);border-radius:12px;padding:0 16px;font:800 clamp(17px,3.6vw,28px)/1.35 "Baloo 2",sans-serif;color:var(--wood2);white-space:nowrap}
+.frame{background:var(--wood);margin:0 4%;padding:8px;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;box-shadow:inset 0 -6px 0 #0001}
+.frame.r1{background:#a2704c}.frame.r2{background:#b9a6d9}
+.levels{display:grid;gap:8px}
 .floor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.shaft{position:relative;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--wood2)}
+.shaft.s0{background:repeating-linear-gradient(180deg,#e7b984 0 13px,#a86f43 13px 16px)}
+.shaft.s0::before{content:"";position:absolute;inset:0 auto 0 6px;width:4px;background:#6b3f22}
+.shaft.s1{background:repeating-linear-gradient(180deg,#8e9aa6 0 3px,#c9d2da 3px 12px);border-inline:5px solid #3b3f44;animation:esc 1.2s linear infinite}
+@keyframes esc{to{background-position:0 -12px}}
+.shaft.s2{background:linear-gradient(90deg,#0000 28%,#2b1d16 28% 33%,#0000 33% 67%,#2b1d16 67% 72%,#0000 72%),#6b5242}
+.cab{position:absolute;left:3px;right:3px;height:50px;top:4px;background:#fff1dc;border-radius:6px;border:2px solid #8f5634;animation:lift 9s ease-in-out infinite alternate}
+.cab::before{content:"";position:absolute;inset:5px 4px 20px;background:#cdeefa;border-radius:3px}
+.cab::after{content:"";position:absolute;left:calc(50% - 1px);top:30px;bottom:2px;width:2px;background:#8f5634}
+@keyframes lift{to{top:calc(100% - 54px)}}
 .room{position:relative;aspect-ratio:200/130;border-radius:6px;overflow:hidden;cursor:pointer;box-shadow:inset 0 0 0 3px var(--wood2);transition:transform .15s,opacity .2s}
 .room>svg.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .room .who{position:absolute;left:40%;bottom:7%;height:56%;pointer-events:none}
-.room .who svg{height:100%;width:auto;display:block}
+.room .who svg,.room .cleaner svg{height:100%;width:auto;display:block}
+.room .cleaner{position:absolute;right:5%;bottom:7%;height:52%;pointer-events:none}
 .num{position:absolute;left:7px;top:6px;background:#fffd;border-radius:8px;padding:0 7px;font:800 13px/1.6 "Baloo 2",sans-serif}
 .tag{position:absolute;left:7px;bottom:6px;right:7px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;pointer-events:none}
 .tag span{background:#fffd;border-radius:8px;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hb{flex:none;width:44px;height:7px;background:#fff9;border-radius:4px;overflow:hidden}.hb i{display:block;height:100%}
 .need{position:absolute;inset:22% 10% auto;text-align:center;font-weight:800;font-size:13px;background:#fffe;border-radius:10px;padding:4px 8px;border:2px dashed var(--wood)}
+.need .ns{display:none}
+@media(max-width:600px){.need .nl{display:none}.need .ns{display:inline}}
 .lock{position:absolute;inset:0;background:#3b2a20b3;color:#fff;display:grid;place-content:center;justify-items:center;gap:2px;font-weight:800;text-align:center}
 .lock svg{width:30px;height:30px}
 .bubs{position:absolute;right:6px;top:6px;display:flex;gap:4px}
@@ -64,16 +82,32 @@ button{font:inherit;color:inherit}
 @keyframes fill{from{width:0}to{width:100%}}
 .picking .room.no{opacity:.45}
 .picking .room.ok{box-shadow:inset 0 0 0 4px var(--coral),0 0 0 3px #fff;transform:translateY(-2px)}
-.lobby{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;min-height:128px;border-radius:6px;box-shadow:inset 0 0 0 3px var(--wood2);background:linear-gradient(#fff1dc 0 74%,#d9a56b 74%);padding:0 6px;overflow:hidden}
-.desk svg{display:block;width:clamp(84px,18vw,112px);height:auto}
-.queue{display:flex;gap:2px;align-items:flex-end;padding:0 0 4px 4px;min-height:110px}
+.lobby{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;min-height:128px;border-radius:6px;box-shadow:inset 0 0 0 3px var(--wood2);background:linear-gradient(#fff1dc 0 74%,#d9a56b 74%);padding:0 6px;overflow:hidden}
+.desk svg{display:block;width:clamp(84px,18vw,120px);height:auto}
+.queue{display:flex;gap:2px;align-items:flex-end;padding:0 0 4px 4px;min-height:110px;overflow:hidden}
 .g{background:none;border:0;border-radius:12px;padding:2px 2px 4px;cursor:pointer;flex:none}
-.g svg{width:clamp(44px,10vw,58px);height:auto;display:block}
+.g svg{width:clamp(42px,10vw,58px);height:auto;display:block}
 .g.sel{background:#fffc;box-shadow:0 0 0 3px var(--coral)}
 .pat{height:6px;margin:0 6px;background:#0002;border-radius:3px;overflow:hidden}.pat i{display:block;height:100%;background:var(--mint);animation:drainw linear forwards}
 @keyframes drainw{from{width:100%}to{width:0;background:var(--coral2)}}
 .empty{align-self:center;font-weight:700;color:var(--soft);font-size:14px;padding:8px}
+.staffs{display:flex;align-items:flex-end;padding-bottom:4px}
+.staffs svg{width:clamp(38px,8vw,50px);height:auto;display:block}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-radius:6px;box-shadow:inset 0 0 0 3px var(--wood2);background:linear-gradient(#f6e6cf 0 78%,#d9a56b 78%);padding:6px 6px 4px}
+.slot{position:relative;border:0;background:none;padding:2px;cursor:pointer;border-radius:10px;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
+.slot svg.m{height:74px;width:auto;display:block}
+.slot.lk svg.m{opacity:.35}
+.slot .st{width:70%;height:5px;background:#fff;border-radius:3px;overflow:hidden}.slot .st i{display:block;height:100%;background:var(--mint)}
+.slot .bub{position:absolute;top:0;right:6%}
 .ground{height:34px;background:var(--grass);box-shadow:inset 0 6px 0 #7fbf73;margin-top:-2px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:720px;margin:12px auto 0}
+.season{max-width:720px;margin:-2px auto 10px;width:100%;background:#fff6d6;border:2px solid #f2d27a;border-radius:14px;padding:8px 14px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.season[hidden]{display:none}
+.season b{color:#a8741a}.season .btn{margin-left:auto;min-height:40px;padding:6px 12px}
+.decor{position:absolute;top:4px;right:8px;display:flex;gap:4px;pointer-events:none}
+.decor svg{height:54px;width:auto}
+.odds{font-size:13px;opacity:.9;font-weight:700}
+.tools .btn{width:100%;padding-inline:8px}
 .side{display:grid;gap:14px;padding-bottom:24px}
 .card{background:var(--cream);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
 .card h2{font:800 20px/1.2 "Baloo 2",sans-serif;margin:0 0 8px;color:var(--wood2)}
@@ -81,16 +115,18 @@ button{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:0;background:var(--coral);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--coral2);white-space:nowrap}
 .btn.alt{background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);border:2px solid var(--line)}
 .btn.green{background:var(--mint);box-shadow:0 3px 0 #3f9a6c}
+.btn.on{outline:3px solid var(--coral2);outline-offset:1px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn svg{width:20px;height:20px}
 .log{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:6px}
 .log li{border-bottom:1px dashed var(--line);padding-bottom:5px}.log b{color:var(--soft);font-size:13px}
-.adbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 10px}.adbar i{display:block;height:100%;background:var(--coral)}
+.adbar,.bigbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 10px}.adbar i,.bigbar i{display:block;height:100%;background:var(--coral)}
 .scrim{position:fixed;inset:0;z-index:50;background:#3b2a2066;display:grid;place-items:end center}
 .scrim[hidden]{display:none}
-.sheet{background:var(--cream);width:min(580px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px;border-top:5px solid var(--wood2)}
+.sheet{background:var(--cream);width:min(600px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px;border-top:5px solid var(--wood2)}
 @media(min-width:700px){.scrim{place-items:center}.sheet{border-radius:22px;border:5px solid var(--wood2)}}
 .sheet h2{font:800 26px/1.1 "Baloo 2",sans-serif;margin:0;color:var(--wood2)}
+.sheet h3{font:800 18px/1.2 "Baloo 2",sans-serif;margin:14px 0 4px;color:var(--wood2)}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
 .row small{display:block;color:var(--soft);font-size:13px}
@@ -98,96 +134,192 @@ button{font:inherit;color:inherit}
 .tenant{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:10px}
 .tenant svg{width:64px;height:auto}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.price{font:800 22px/1.2 "Baloo 2",sans-serif;white-space:nowrap}
-.contract{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;background-image:repeating-linear-gradient(#0000 0 27px,#f1e4d3 27px 28px)}
-.contract dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0}
-.contract dt{color:var(--soft)}.contract dd{margin:0;font-weight:800}
+.acts.col{flex-direction:column}.acts.col .btn{width:100%}
+.bargain{background:#eef7ff;border-radius:12px;padding:8px 12px;margin:10px 0;font-weight:600}.bargain p{margin:0}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.opt .btn{min-height:40px;padding:6px 12px}
+.price{font:800 20px/1.2 "Baloo 2",sans-serif;white-space:nowrap}
+.contract,.form{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.contract{background-image:repeating-linear-gradient(#0000 0 27px,#f1e4d3 27px 28px)}
+.contract dl,.form dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0}
+.contract dt,.form dt{color:var(--soft)}.contract dd,.form dd{margin:0;font-weight:800;text-align:right;white-space:nowrap}
+.contract dd{text-align:left;white-space:normal}
+.form .tot{border-top:2px solid var(--ink);padding-top:6px;font-size:18px}
 .sig{display:flex;gap:16px;justify-content:space-between;margin-top:48px}
 .sig div{flex:1;border-top:2px solid var(--ink);padding-top:2px;font-size:13px;color:var(--soft);position:relative;min-height:28px}
 .sig em{position:absolute;left:4px;top:-36px;font:700 30px/1 "Dancing Script",cursive;color:#2f5fa8;font-style:normal;white-space:nowrap;clip-path:inset(0 100% 0 0)}
 .sig em.on{animation:write .8s ease-out forwards}
 @keyframes write{to{clip-path:inset(0 0 0 0)}}
 .warn{background:#ffe8df;border-radius:10px;padding:8px 12px;font-weight:700;margin:10px 0}
+.ok{background:#dff3e7;border-radius:10px;padding:8px 12px;font-weight:700;margin:10px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
 .adopt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:12px;margin-top:10px}
-.pop{position:fixed;z-index:60;font:800 18px/1 "Baloo 2",sans-serif;color:#2f8a5c;text-shadow:0 2px 0 #fff;pointer-events:none;animation:up 1.1s ease-out forwards}
+.adopt svg.m{width:56px;height:auto}
+.adopt.wide{grid-template-columns:60px minmax(0,1fr) auto}
+.ltprev{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:8px}
+.ltprev svg{width:92px;height:auto}
+.ltprev small,.adopt small{display:block;color:var(--soft);font-size:13px}
+.pop{position:fixed;z-index:60;font:800 18px/1 "Baloo 2",sans-serif;color:#2f8a5c;text-shadow:0 2px 0 #fff;pointer-events:none;animation:up 1.1s ease-out forwards;white-space:nowrap}
 .pop.bad{color:var(--coral2)}
 @keyframes up{to{transform:translateY(-42px);opacity:0}}
-.paused .bub,.paused .ring circle,.paused .pat i,.paused .job .pb i,.paused .who{animation-play-state:paused}
+.toast{position:fixed;left:50%;top:76px;z-index:70;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#fff;border:3px solid var(--mint);border-radius:16px;padding:10px 18px;font-weight:800;box-shadow:0 6px 0 #0001;transition:.3s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast.bad{border-color:var(--coral2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.stats div{background:#fff;border-radius:12px;padding:8px 10px}.stats small{display:block;color:var(--soft);font-size:13px}.stats b{font:800 20px/1.2 "Baloo 2",sans-serif;white-space:nowrap}
+textarea{width:100%;min-height:88px;font:16px/1.4 Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:#fff;color:var(--ink)}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-weight:700}
+.tg button{min-width:76px}
+.paused .bub,.paused .ring circle,.paused .pat i,.paused .job .pb i,.paused .who,.paused .shaft,.paused .cab{animation-play-state:paused}
 .who{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-2px)}}
-@media(max-width:600px){.hud{gap:6px;padding-block:6px}.hud h1{display:none}.pill{padding-inline:9px}.need{inset:26% 5% auto;padding:2px 6px;border-width:1.5px}.hint{font-size:15px;padding:8px 12px}.bub{width:32px;height:32px}.bub svg.ic{width:18px;height:18px}.bub .ring{width:38px;height:38px}.tag{font-size:13px}.hb{width:30px}}
-@media(prefers-reduced-motion:reduce){.bub,.who{animation:none}.pop{animation-duration:.01s}}
+@media(max-width:600px){.tools .btn{font-size:14px}.hud{gap:6px;padding-block:6px}.hud h1{display:none}.pill{padding-inline:9px}.need{inset:26% 5% auto;padding:2px 6px;border-width:1.5px}.hint{font-size:15px;padding:8px 12px}.bub{width:32px;height:32px}.bub svg.ic{width:18px;height:18px}.bub .ring{width:38px;height:38px}.hb{width:30px}.frame{grid-template-columns:minmax(0,1fr) 26px;padding:6px;gap:6px}.levels{gap:6px}.floor{gap:6px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.slot svg.m{height:60px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cab{height:40px}.cab::after{top:24px}}
+@media(prefers-reduced-motion:reduce){.bub,.who,.shaft,.cab{animation:none}.pop{animation-duration:.01s}}
 </style>
 </head>
 <body>
 <header class="hud">
   <h1>Nhà trọ Meli</h1>
-  <div class="pill money" title="Tiền"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#e9a92f"/><circle cx="10" cy="9.4" r="6.6" fill="#ffd45e"/><path d="M7.5 9.5h5M10 7v5" stroke="#c98a1c" stroke-width="1.6" stroke-linecap="round"/></svg><span id="money">0</span></div>
+  <div class="pill money" id="moneyp" title="Tiền"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#e9a92f"/><circle cx="10" cy="9.4" r="6.6" fill="#ffd45e"/><path d="M7.5 9.5h5M10 7v5" stroke="#c98a1c" stroke-width="1.6" stroke-linecap="round"/></svg><span id="money">0</span></div>
   <div class="pill date"><span id="date">Tháng 1 · Ngày 1</span><span class="bar"><i id="dbar"></i></span></div>
   <div class="pill" title="Danh tiếng"><span class="stars" id="stars"></span></div>
+  <button class="ib" id="snd" data-act="snd" aria-label="Âm thanh"></button>
   <button class="ib" id="pause" aria-label="Tạm dừng"></button>
   <button class="ib" data-act="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="#3b2a20" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </header>
 <main class="wrap">
   <section>
     <div class="hint" id="hint"></div>
+    <div class="goal" id="goal"></div>
+    <div class="season" id="season" hidden></div>
     <div class="house" id="house">
-      <div class="roof"><div class="sign">Nhà trọ Meli</div></div>
-      <div class="frame">
-        <div class="floor" id="f2"></div>
-        <div class="floor" id="f1"></div>
-        <div class="lobby"><div class="desk" id="desk"></div><div class="queue" id="queue"></div></div>
+      <div class="roofwrap"><div id="roof"></div><div class="sign">Nhà trọ Meli</div></div>
+      <div class="frame" id="frame">
+        <div class="levels">
+          <div id="floors" class="levels"></div>
+          <div class="lobby"><div class="decor" id="decor"></div><div class="desk" id="desk"></div><div class="queue" id="queue"></div><div class="staffs" id="staffs"></div></div>
+          <div class="svc" id="svc"></div>
+        </div>
+        <div class="shaft" id="shaft" aria-label="Cầu thang"></div>
       </div>
       <div class="ground"></div>
     </div>
+    <div class="tools">
+      <button class="btn alt" data-act="ads">Quảng cáo</button>
+      <button class="btn alt" data-act="build">Nâng cấp nhà</button>
+      <button class="btn alt" data-act="staff">Nhân viên</button>
+      <button class="btn alt" data-act="util">Điện nước</button>
+      <button class="btn alt" data-act="bank">Ngân hàng</button>
+      <button class="btn alt" data-act="tax">Thuế</button>
+    </div>
   </section>
   <aside class="side">
-    <div class="card"><h2>Quảng cáo</h2><div id="ad"></div><button class="btn" data-act="ads">Chạy quảng cáo</button></div>
-    <div class="card"><h2>Cách chơi</h2><p style="font-size:15px;margin:0">Trang trí phòng đủ giường, bàn, đèn. Chạy quảng cáo để khách tới. Chạm khách ở quầy, chọn phòng, ký hợp đồng. Phục vụ ăn uống, giặt đồ, dọn vệ sinh để khách vui. Đầu tháng chạm túi tiền để thu tiền phòng, rồi nâng cấp nội thất để tăng giá.</p></div>
+    <div class="card"><h2>Kinh doanh và thuế</h2><div id="taxcard"></div><button class="btn" data-act="tax">Mở sổ thuế</button></div>
+    <div class="card"><h2>Quảng cáo</h2><div id="ad"></div><button class="btn alt" data-act="ads">Chạy quảng cáo</button></div>
+    <div class="card"><h2>Cách chơi</h2><p style="font-size:15px;margin:0">Mua giường, bàn, đèn cho phòng. Chạy quảng cáo để khách tới, chạm khách rồi chọn phòng để ký hợp đồng. Phục vụ ăn uống, giặt đồ, dọn phòng cho khách vui. Đầu tháng thu tiền phòng, trả lương nhân viên. Đăng ký hộ kinh doanh và kê khai thuế mỗi quý. Khi bạn tắt game, khách vẫn trả tiền phòng (tối đa 8 giờ).</p></div>
     <div class="card"><h2>Nhật ký</h2><ul class="log" id="log"></ul></div>
   </aside>
 </main>
+<div class="toast" id="toast" role="status"></div>
 <div class="scrim" id="scrim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <script>
 {
-const DAY=12, MON=10, KEY='nha-tro-meli-v1';
-const SLOTS=[{k:'bed',n:'Giường',cost:[80,220,520],rent:25},{k:'desk',n:'Bàn ghế',cost:[60,170,420],rent:15},{k:'lamp',n:'Đèn',cost:[30,110,300],rent:10},{k:'deco',n:'Trang trí',cost:[50,150,380],rent:20}];
+/* ---------- số liệu game (VNĐ) ---------- */
+const DAY=12, MON=10, KEY='nha-tro-meli-v1', K=20000;
+const BASE=800000;
+const SLOTS=[{k:'bed',n:'Giường',cost:[1600000,4400000,10400000],rent:500000},{k:'desk',n:'Bàn ghế',cost:[1200000,3400000,8400000],rent:300000},{k:'lamp',n:'Đèn',cost:[600000,2200000,6000000],rent:200000},{k:'deco',n:'Trang trí',cost:[1000000,3000000,7600000],rent:400000}];
 const LV=['Chưa có','Cơ bản','Xinh xắn','Sang trọng'];
-const ADS=[{n:'Phát tờ rơi',cost:40,days:3,every:14,bonus:0,d:'Khách ghé đều hơn một chút.'},{n:'Đăng báo làng',cost:120,days:5,every:9,bonus:15,d:'Khách đến nhanh, ngân sách khá hơn.'},{n:'Quảng cáo mạng xã hội',cost:260,days:7,every:6,bonus:45,d:'Khách đông, nhiều người sẵn sàng trả giá cao.'}];
+const ADS=[{n:'Phát tờ rơi',cost:800000,days:3,every:14,bonus:0,d:'Khách ghé đều hơn một chút.'},{n:'Đăng báo địa phương',cost:2400000,days:5,every:9,bonus:300000,d:'Khách đến nhanh, ngân sách khá hơn.'},{n:'Quảng cáo mạng xã hội',cost:5200000,days:7,every:6,bonus:900000,reg:1,d:'Khách đông, nhiều người trả giá cao. Cần đăng ký hộ kinh doanh.'}];
+const UNLOCK=12000000;
+const ROOF=[{n:'Mái ngói',d:'Nhà 2 tầng, 4 phòng'},{n:'Mái Thái',cost:60000000,d:'Xây thêm tầng 3 với 2 phòng mới. Khách trả cao hơn 5%.'},{n:'Lâu đài',cost:180000000,need:'lift1',d:'Xây thêm tầng 4 với 2 phòng mới. Khách sang trả cao hơn 15%, danh tiếng +10.'}];
+const LIFT=[{n:'Thang bộ',d:'Khách tầng 3, 4 hơi mệt khi leo'},{n:'Thang cuốn',cost:25000000,d:'Phục vụ và dọn dẹp nhanh hơn 25%, khách tầng trên vui hơn'},{n:'Thang máy',cost:70000000,need:'roof1',d:'Nhanh hơn 50%, khách tầng trên rất hài lòng'}];
+const SPD=[1,.75,.5];
+const LTLV=[{n:'Tập sự',pay:3000000,train:0,pat:1.3,every:4,over:0,d:'Tự xếp khách vào phòng hợp giá. Khách chờ lâu hơn 30%.'},{n:'Thành thạo',pay:5000000,train:5000000,pat:1.6,every:2.5,over:.05,d:'Xếp khách nhanh hơn, thuyết phục khách trả cao hơn ngân sách 5%.'},{n:'Chuyên nghiệp',pay:8000000,train:12000000,pat:2,every:1.5,over:.12,d:'Rất nhanh, khách trả cao hơn ngân sách 12%, tự nhập hàng cho máy dịch vụ.'}];
+const OUTFITS=[{k:'dongphuc',n:'Đồng phục',cost:0,sex:'both',bonus:0},{k:'aodai',n:'Áo dài',cost:2000000,sex:'both',bonus:6},{k:'baba',n:'Áo bà ba',cost:1500000,sex:'both',bonus:4},{k:'tuthan',n:'Áo tứ thân',cost:2500000,sex:'nu',bonus:6}];
+const STAFF=[{k:'letan',n:'Lễ tân',d:'Tự đón khách, xếp phòng, ký hợp đồng'},{k:'don',n:'Nhân viên dọn dẹp',pay:2500000,d:'Tự dọn phòng bẩn'},{k:'bv',n:'Bảo vệ',pay:3500000,d:'Chặn trộm, khách thấy an toàn hơn mỗi ngày'}];
+const MACH=[{k:'mi',n:'Máy nấu mì gói tự động',cost:8000000,price:15000,use:.45,max:30,refill:200000,d:'Mì nóng 15.000đ/tô'},{k:'nuoc',n:'Máy bán nước tự động',cost:6000000,price:12000,use:.6,max:40,refill:250000,d:'Nước 12.000đ/chai'},{k:'photo',n:'Photobooth',cost:15000000,price:40000,use:.22,max:20,refill:300000,stars:3,d:'Chụp ảnh 40.000đ/lượt. Cần 3 sao.'}];
+// lịch: tháng game 1 = tháng 8/2026 (mùa nhập học)
+const START_M=8, START_Y=2026;
+// điện nước: giá mô phỏng trong game (biểu giá thật là bậc thang, các nguồn chưa thống nhất)
+const UTIL={ep:3000,wp:15000};
+const UMODE=[{n:'Thu đúng giá điện lực',e:3000,w:15000,h:0,d:'Không lãi, khách yên tâm.'},{n:'Thu cao hơn quy định',e:4500,w:25000,h:-6,risk:.2,d:'Có lãi nhưng khách bực, dễ bị phản ánh và phạt.'},{n:'Bao trọn điện nước',e:0,w:0,h:6,d:'Meli chịu hết, khách rất vui.'}];
+const FINE_UTIL=25000000;
+// ngân hàng: lãi suất là mức trong game
+const BANK={rate:.01,term:12,save:.005,loans:[{p:20000000,need:''},{p:50000000,need:'2 sao'},{p:100000000,need:'3 sao và đã đăng ký hộ kinh doanh'}]};
+const SEASON={
+  8:{k:'nhaphoc',t:'Mùa nhập học',d:'Sinh viên đổ về tìm trọ, khách đến nhanh hơn.'},
+  9:{k:'trungthu',t:'Trung thu',d:'Vẫn đang mùa nhập học. Treo lồng đèn cho khách vui.',act:{n:'Treo lồng đèn',cost:1500000,h:10,decor:'lantern'}},
+  10:{k:'2010',t:'Ngày Phụ nữ Việt Nam 20/10',d:'Tặng hoa cho khách trọ.',act:{n:'Tặng hoa',per:100000,h:12,rep:2}},
+  12:{k:'noel',t:'Giáng sinh',d:'Trang trí cây thông ở sảnh.',act:{n:'Trang trí Noel',cost:1500000,h:8,decor:'tree'}},
+  1:{k:'tet',t:'Chuẩn bị Tết',d:'Trang trí Tết để khách vui, đỡ về quê luôn sau Tết.',act:{n:'Trang trí Tết',cost:3000000,h:10,decor:'mai'}},
+  2:{k:'tet2',t:'Tết Nguyên đán',d:'Khách về quê ăn Tết, ít khách mới. Khách chưa vui có thể không quay lại.',act:{n:'Lì xì khách',per:200000,h:8}},
+  3:{k:'sautet',t:'Sau Tết',d:'Người lao động quay lại thành phố tìm trọ, khách đến nhanh hơn.'}};
+const TAX={thresh:500000000,vat:.05,pit:.05,reg:100000,fineReg:5000000,fineLate:1000000,lateRate:.0003};
 const NAMES=['Bé Na','Chú Tư','Cô Mây','Anh Tí','Bà Sáu','Út Mít','Cậu Bin','Chị Hoa','Ông Bảy','Em Sóc','Cô Lan','Anh Khoai','Bé Bơ','Chị Gạo','Cậu Đậu','Dì Ba','Anh Cốm','Chị Mận'];
 const JOBS=[['sv','Sinh viên'],['dau','Đầu bếp'],['hoa','Hoạ sĩ'],['nong','Nông dân'],['gv','Cô giáo'],['may','Thợ may']];
 const SKIN=['#ffdcbd','#f5c39c','#e6a77c','#c98b62'],HAIR=['#3b2a20','#6b4226','#2b2b3a','#a0522d','#e3b04b','#d6cdc3'],SHIRT=['#ff9aa2','#8fd3b6','#9cc3f0','#ffd27a','#c7a7e8','#ff9f7a','#7fc8a9'];
-const WALL=['#f9cdd6','#c6ead7','#cddff5','#f8e5a8'],ROOMNO=['101','102','201','202'];
+const WALL=['#f9cdd6','#c6ead7','#cddff5','#f8e5a8','#e3d4f5','#ffd9c2','#d4ecf7','#f6e0ea'],ROOMNO=['101','102','201','202','301','302','401','402'];
+const LINK='https://haihaung.github.io/nha-tro-meli/';
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const ui={paused:false,sheet:false,pick:null,sigs:{}};
+const vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const sv=n=>{const a=Math.abs(n);return a>=1e9?(n/1e9).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ':a>=1e6?(n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' tr':a>=1e3?Math.round(n/1e3)+'k':Math.round(n)+'đ'};
+const r50=n=>Math.round(n/50000)*50000;
+const ui={paused:false,sheet:false,pick:null,sigs:{},sum:null,share:'',away:null,claim:0,ltT:2};
 let S;
 
+/* ---------- hình vẽ ---------- */
 const IC={
  an:'<svg class="ic" viewBox="0 0 24 24"><path d="M8 2.5c-1 1.5 1 2 0 4M12 2.5c-1 1.5 1 2 0 4" stroke="#c7b8a8" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M3 11h18a9 8 0 0 1-18 0z" fill="#ff8f6b"/><path d="M5 14a7 6 0 0 0 14 0z" fill="#0001"/><rect x="2.5" y="10" width="19" height="2.4" rx="1.2" fill="#e2583a"/><path d="M14 9.5l6-7" stroke="#8a5a3b" stroke-width="1.6" stroke-linecap="round"/></svg>',
  giat:'<svg class="ic" viewBox="0 0 24 24"><path d="M8 3 3 6l2 4.5 2-1V21h10V9.5l2 1L21 6l-5-3a4 4 0 0 1-8 0z" fill="#8cc4ee"/><path d="M12 7.5V21h5V9.5l2 1L21 6l-5-3a4 4 0 0 1-4 4.5z" fill="#0001"/><circle cx="12" cy="14" r="1.3" fill="#fff"/></svg>',
  don:'<svg class="ic" viewBox="0 0 24 24"><path d="M16 2l-5 10" stroke="#8a5a3b" stroke-width="2.2" stroke-linecap="round"/><path d="M7 11l7 3-3 8c-3 0-7-2-8-5z" fill="#f2c94c"/><path d="M6 15l7 3M5 18l5 2" stroke="#d6a52c" stroke-width="1.2"/></svg>',
  thu:'<svg class="ic" viewBox="0 0 24 24"><path d="M8.5 3h7l-2 3.5h-3z" fill="#c98b3a"/><path d="M10 6.5h4c6 3 7 15-2 15S4 9.5 10 6.5z" fill="#e9b04f"/><path d="M14 6.5c6 3 7 15-2 15 4-2 5-10 2-15z" fill="#0001"/><circle cx="12" cy="14.5" r="3.2" fill="#ffd45e" stroke="#c98a1c"/></svg>',
- mega:'<svg viewBox="0 0 24 24"><path d="M3 10v4h3l9 5V5L6 10z" fill="#ff7a59"/><path d="M6 14l2 6h3l-2-6" fill="#e2583a"/><path d="M18 9c1.5 1.5 1.5 4.5 0 6M20 7c3 3 3 7 0 10" stroke="#e2583a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+ box:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4v10l-9 4-9-4z" fill="#d9a56b"/><path d="M12 12v10l9-4V8z" fill="#0001"/><path d="M3 8l9 4 9-4" stroke="#8f5634" fill="none"/><path d="M7.5 6l9 4" stroke="#fff" stroke-width="1.5"/></svg>',
  bulb:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z" fill="#ffd45e"/><rect x="8.5" y="19" width="7" height="3" rx="1.5" fill="#c7b8a8"/></svg>',
  lock:'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3" fill="#ffd45e"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#ffd45e" stroke-width="2.6" fill="none"/></svg>',
  pause:'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#3b2a20"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#3b2a20"/></svg>',
  play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#ff7a59"/></svg>'
 };
 
+// nhân vật tí hon: g = {skin,hair,shirt,job,sex,out}
 function chibi(g,apron){
-  const hat={
+  const sex=g.sex||(g.job==='gv'||g.job==='may'?'nu':'x');
+  let back='',body,legs='<rect x="21" y="70" width="7" height="16" rx="3.5" fill="#5b4636"/><rect x="32" y="70" width="7" height="16" rx="3.5" fill="#5b4636"/>',hat='',extra='';
+  body=`<path d="M15 76Q15 50 30 50Q45 50 45 76Z" fill="${g.shirt}"/><path d="M30 50Q45 50 45 76H38Q38 56 30 52Z" fill="#0001"/>`;
+  if(sex==='nu'&&g.out) back=`<path d="M12 32Q10 54 18 56H42Q50 54 48 32Z" fill="${g.hair}"/>`;
+  const out=g.out;
+  if(out==='aodai'){const c=sex==='nam'?'#2f5fa8':'#e86a8a';
+    legs='<rect x="21" y="72" width="7" height="15" rx="3" fill="#fff"/><rect x="32" y="72" width="7" height="15" rx="3" fill="#fff"/>';
+    body=`<path d="M17 72Q17 50 30 50Q43 50 43 72L41 86H33L30 74L27 86H19Z" fill="${c}"/><path d="M30 50Q43 50 43 72L41 86H33L30 74Z" fill="#0001"/><rect x="26" y="48" width="8" height="4" rx="2" fill="${c}"/>${sex==='nu'?'<path d="M22 60q4 4 8 0" stroke="#ffd27a" fill="none" stroke-width="1.5"/>':''}`;
+    if(sex==='nam') hat='<path d="M12 22Q12 12 30 12Q48 12 48 22Q48 27 30 27Q12 27 12 22Z" fill="#253d66"/><path d="M13 20Q30 25 47 20" stroke="#3c5a8c" stroke-width="1.5" fill="none"/>';}
+  else if(out==='baba'){
+    legs='<rect x="21" y="70" width="7" height="16" rx="3" fill="#2b2b3a"/><rect x="32" y="70" width="7" height="16" rx="3" fill="#2b2b3a"/>';
+    body='<path d="M15 76Q15 50 30 50Q45 50 45 76Z" fill="#f3e3c3"/><path d="M30 50Q45 50 45 76H38Q38 56 30 52Z" fill="#0001"/><circle cx="30" cy="60" r="1" fill="#8f5634"/><circle cx="30" cy="66" r="1" fill="#8f5634"/><circle cx="30" cy="72" r="1" fill="#8f5634"/>';
+    extra='<path d="M20 52Q30 58 40 52L38 56Q30 60 22 56Z" fill="#2b2b3a"/><path d="M22 53h3M27 55h3M32 55h3M36 53h2" stroke="#fff" stroke-width="1"/>';}
+  else if(out==='tuthan'){
+    legs='<rect x="21" y="78" width="7" height="9" rx="3" fill="#5b4636"/><rect x="32" y="78" width="7" height="9" rx="3" fill="#5b4636"/>';
+    body='<path d="M15 80Q15 50 30 50Q45 50 45 80Z" fill="#8b5a3c"/><path d="M30 50Q45 50 45 80H38Q38 56 30 52Z" fill="#0001"/><path d="M24 52L30 62L36 52Z" fill="#e2583a"/><rect x="16" y="64" width="28" height="4" rx="2" fill="#5fb98a"/><path d="M38 66l3 10" stroke="#5fb98a" stroke-width="3" stroke-linecap="round"/>';
+    hat='<path d="M10 28Q10 9 30 9Q50 9 50 28Q44 18 30 18Q16 18 10 28Z" fill="#2b2b3a"/><path d="M26 10L30 2L34 10Z" fill="#2b2b3a"/>';}
+  else if(out==='dongphuc'){
+    body='<path d="M15 76Q15 50 30 50Q45 50 45 76Z" fill="#6fa8dc"/><path d="M30 50Q45 50 45 76H38Q38 56 30 52Z" fill="#0001"/><path d="M26 52l4 3 4-3-4 6z" fill="#e2583a"/><rect x="34" y="60" width="7" height="4" rx="1" fill="#fff"/>';
+    legs='<rect x="21" y="70" width="7" height="16" rx="3.5" fill="#2f4b7c"/><rect x="32" y="70" width="7" height="16" rx="3.5" fill="#2f4b7c"/>';}
+  const jobHat={
     dau:'<path d="M15 19Q11 6 21 7Q25 0 32 4Q40 0 42 8Q50 9 45 19Z" fill="#fff" stroke="#e5ddd3"/><rect x="16" y="15" width="28" height="6" rx="2" fill="#fff" stroke="#e5ddd3"/>',
     nong:'<path d="M3 23L30 3L57 23Q30 29 3 23Z" fill="#ecd07c"/><path d="M30 3L57 23Q45 26 36 26Z" fill="#0001"/><path d="M12 20Q30 25 48 20" stroke="#c9a94f" fill="none"/>',
     hoa:'<ellipse cx="26" cy="15" rx="18" ry="7" fill="#d9475b"/><ellipse cx="22" cy="13" rx="9" ry="3" fill="#fff3"/><circle cx="27" cy="7.5" r="2.2" fill="#d9475b"/>',
     gv:`<circle cx="30" cy="10" r="7.5" fill="${g.hair}"/>`,
-    sv:'', may:''
-  }[g.job]||'';
-  const extra=g.job==='sv'?'<g stroke="#2b1d16" stroke-width="1.4" fill="#fff4"><circle cx="23" cy="34" r="5"/><circle cx="37" cy="34" r="5"/><path d="M28 34h4" fill="none"/></g>':g.job==='may'?'<path d="M19 54Q30 61 41 54L39 73H35L36 59Q30 62 24 59L25 73H21Z" fill="#ffd34d"/>':'';
-  return `<svg viewBox="0 0 60 92" aria-hidden="true"><ellipse cx="30" cy="88" rx="15" ry="3.5" fill="#0002"/>
-  <rect x="21" y="70" width="7" height="16" rx="3.5" fill="#5b4636"/><rect x="32" y="70" width="7" height="16" rx="3.5" fill="#5b4636"/>
-  <path d="M15 76Q15 50 30 50Q45 50 45 76Z" fill="${g.shirt}"/><path d="M30 50Q45 50 45 76H38Q38 56 30 52Z" fill="#0001"/>
+    donve:'<path d="M10 30Q10 10 30 10Q50 10 50 30Q46 20 30 20Q14 20 10 30Z" fill="#ffb3c1"/><circle cx="47" cy="24" r="3" fill="#ffb3c1"/>',
+    baove:'<path d="M11 24Q12 8 30 8Q48 8 49 24Z" fill="#2f4b7c"/><path d="M30 21H55Q53 27 44 27H30Z" fill="#253d66"/><circle cx="30" cy="15" r="3" fill="#e9c46a"/>'
+  };
+  if(!hat&&jobHat[g.job]) hat=jobHat[g.job];
+  if(sex==='nu'&&!g.out&&g.job!=='gv') back=`<path d="M12 32Q10 50 17 52H43Q50 50 48 32Z" fill="${g.hair}"/>`;
+  if(g.job==='sv') extra+='<g stroke="#2b1d16" stroke-width="1.4" fill="#fff4"><circle cx="23" cy="34" r="5"/><circle cx="37" cy="34" r="5"/><path d="M28 34h4" fill="none"/></g>';
+  if(g.job==='may') extra+='<path d="M19 54Q30 61 41 54L39 73H35L36 59Q30 62 24 59L25 73H21Z" fill="#ffd34d"/>';
+  if(g.job==='donve') extra+='<path d="M50 44L46 84" stroke="#8a5a3b" stroke-width="2.5"/><path d="M41 80L51 82L53 90L39 90Z" fill="#f2c94c"/>';
+  if(g.job==='baove') extra+='<path d="M37 58l3-2 3 2v4l-3 2-3-2z" fill="#e9c46a"/>';
+  if(g.stars) extra+=`<g fill="#f2b134">${[0,1,2].slice(0,g.stars).map(k=>`<circle cx="${35+k*3}" cy="66" r="1.2"/>`).join('')}</g>`;
+  return `<svg viewBox="0 0 60 92" aria-hidden="true"><ellipse cx="30" cy="88" rx="15" ry="3.5" fill="#0002"/>${back}${legs}${body}
   ${apron?'<path d="M21 58H39V76H21Z" fill="#fff"/><path d="M21 58Q30 54 39 58" stroke="#fff" stroke-width="2" fill="none"/>':''}
   <circle cx="30" cy="32" r="19" fill="${g.skin}"/><path d="M38 16A19 19 0 0 1 38 48A22 22 0 0 0 38 16Z" fill="#0001"/>
   <path d="M11 33Q10 12 30 12Q50 12 49 33Q46 21 34 20Q31 25 22 24Q15 25 11 33Z" fill="${g.hair}"/>
@@ -196,267 +328,688 @@ function chibi(g,apron){
   <path d="M27 41Q30 44 33 41" stroke="#2b1d16" stroke-width="1.6" fill="none" stroke-linecap="round"/>${extra}${hat}</svg>`;
 }
 const MELI={skin:'#ffdcbd',hair:'#6b4226',shirt:'#ff9aa2',job:'gv'};
+const STAFFG={don:{skin:'#e6a77c',hair:'#3b2a20',shirt:'#8fd3b6',job:'donve'},bv:{skin:'#c98b62',hair:'#2b2b3a',shirt:'#4a6fa5',job:'baove'}};
+const ltLook=()=>({skin:'#f5c39c',hair:S.lt.sex==='nam'?'#2b2b3a':'#3b2a20',shirt:'#6fa8dc',job:'letan',sex:S.lt.sex,out:S.lt.out,stars:S.lt.lv+1});
 
 function furn(f){
   let s='';
-  // decor behind (frame, bunting)
   if(f.deco>=2) s+='<rect x="28" y="16" width="28" height="22" rx="2" fill="#8f5634"/><rect x="31" y="19" width="22" height="16" fill="#fff6dd"/><path d="M31 35l7-9 5 6 3-3 7 6z" fill="#7fc8a9"/><circle cx="48" cy="23" r="2.5" fill="#ffb84d"/>';
   if(f.deco>=3){s+='<path d="M0 6Q100 22 200 6" stroke="#8f5634" fill="none"/>';for(let i=0;i<9;i++){const x=10+i*21,y=8.2+14*Math.sin(Math.PI*x/200)*0.55;s+=`<path d="M${x-5} ${y}h10l-5 8z" fill="${['#ff9aa2','#ffd27a','#8fd3b6'][i%3]}"/>`}}
-  // lamp
   if(f.lamp===1) s+='<path d="M152 0v20" stroke="#6b4226" stroke-width="1.2"/><ellipse cx="152" cy="28" rx="16" ry="10" fill="#fff6c8" opacity=".55"/><circle cx="152" cy="25" r="5" fill="#ffe9a0" stroke="#e0c26a"/>';
   if(f.lamp===2) s+='<path d="M152 0v15" stroke="#6b4226" stroke-width="1.2"/><ellipse cx="152" cy="34" rx="22" ry="12" fill="#fff6c8" opacity=".6"/><path d="M142 26l4-11h12l4 11z" fill="#ff9f7a"/><path d="M152 15h6l4 11h-10z" fill="#0001"/><circle cx="152" cy="27" r="3" fill="#ffe9a0"/>';
   if(f.lamp===3) s+='<path d="M152 0v12" stroke="#c99a2e" stroke-width="1.6"/><ellipse cx="152" cy="30" rx="34" ry="16" fill="#fff6c8" opacity=".7"/><path d="M136 22Q152 34 168 22M152 12v14" stroke="#c99a2e" stroke-width="1.6" fill="none"/><circle cx="136" cy="21" r="4" fill="#ffe9a0" stroke="#e0b34a"/><circle cx="168" cy="21" r="4" fill="#ffe9a0" stroke="#e0b34a"/><circle cx="152" cy="28" r="4.5" fill="#ffe9a0" stroke="#e0b34a"/>';
-  // rug
   if(f.deco>=3) s+='<ellipse cx="102" cy="117" rx="46" ry="8" fill="#c7a7e8"/><ellipse cx="102" cy="117" rx="38" ry="5.5" fill="none" stroke="#fff" stroke-dasharray="3 3"/>';
-  // bed
   if(f.bed===1) s+='<rect x="8" y="70" width="6" height="34" rx="2" fill="#8f5634"/><rect x="10" y="88" width="66" height="12" rx="2" fill="#a86f43"/><rect x="12" y="100" width="4" height="7" fill="#8f5634"/><rect x="70" y="100" width="4" height="7" fill="#8f5634"/><rect x="12" y="81" width="62" height="9" rx="3" fill="#fff"/><rect x="32" y="80" width="42" height="12" rx="3" fill="#8fb8de"/><ellipse cx="22" cy="81" rx="7" ry="4" fill="#fff" stroke="#e5ddd3"/>';
   if(f.bed===2) s+=`<rect x="6" y="58" width="16" height="48" rx="8" fill="#f29cb0"/><rect x="9" y="62" width="10" height="40" rx="5" fill="#fff3"/><rect x="12" y="88" width="66" height="13" rx="3" fill="#fff4e3"/><rect x="14" y="101" width="4" height="7" fill="#d9b48a"/><rect x="72" y="101" width="4" height="7" fill="#d9b48a"/><rect x="14" y="80" width="62" height="10" rx="3" fill="#fff"/><rect x="32" y="78" width="44" height="15" rx="4" fill="#ff9aa2"/><g fill="#fff">${[40,52,64].map(x=>`<circle cx="${x}" cy="85" r="1.6"/>`).join('')}</g><ellipse cx="24" cy="80" rx="8" ry="4.5" fill="#fff" stroke="#f2c6cf"/>`;
   if(f.bed===3) s+='<path d="M4 108V58Q15 42 26 58V108Z" fill="#b98fd6"/><path d="M4 58Q15 42 26 58" stroke="#e9c46a" stroke-width="3" fill="none"/><circle cx="15" cy="49" r="3" fill="#e9c46a"/><rect x="14" y="87" width="68" height="14" rx="3" fill="#fff4e3" stroke="#e9c46a" stroke-width="1.5"/><rect x="16" y="101" width="4" height="7" fill="#c99a2e"/><rect x="76" y="101" width="4" height="7" fill="#c99a2e"/><rect x="16" y="79" width="64" height="10" rx="3" fill="#fff"/><rect x="34" y="76" width="47" height="17" rx="5" fill="#8fd3b6"/><path d="M38 84h39M38 88h39" stroke="#fff" stroke-dasharray="4 3"/><ellipse cx="26" cy="79" rx="9" ry="5" fill="#fff" stroke="#e9c46a"/><circle cx="72" cy="73" r="4.5" fill="#d9a066"/><circle cx="69" cy="69.5" r="1.8" fill="#d9a066"/><circle cx="75" cy="69.5" r="1.8" fill="#d9a066"/>';
-  // plant
   if(f.deco>=1){const big=f.deco>=3;s+=big?'<path d="M112 70q-12-14 0-30q12 16 0 30M112 72q-20-6-22-24q18 4 22 24M112 72q20-6 22-24q-18 4-22 24" fill="#5fb98a"/><path d="M112 70q12-14 0-30v30" fill="#0001"/><path d="M103 72h18l-3 18h-12z" fill="#e07a5f"/>':'<path d="M112 86q-7-9 0-18q7 9 0 18M112 87q-11-3-12-13q10 2 12 13" fill="#5fb98a"/><path d="M105 86h14l-2 13h-10z" fill="#e07a5f"/><path d="M112 86h7l-2 13h-5z" fill="#0001"/>'}
-  // desk
   if(f.desk===1) s+='<rect x="132" y="78" width="42" height="5" rx="1.5" fill="#b8794a"/><rect x="135" y="83" width="4" height="23" fill="#8f5634"/><rect x="167" y="83" width="4" height="23" fill="#8f5634"/><rect x="176" y="92" width="16" height="4" rx="1.5" fill="#b8794a"/><rect x="178" y="96" width="3" height="10" fill="#8f5634"/><rect x="187" y="96" width="3" height="10" fill="#8f5634"/><rect x="150" y="72" width="10" height="6" rx="1" fill="#fff"/>';
   if(f.desk===2) s+='<rect x="128" y="76" width="48" height="6" rx="2" fill="#fff4e3"/><rect x="131" y="82" width="20" height="24" rx="2" fill="#f6e3c8"/><circle cx="141" cy="91" r="1.6" fill="#b8794a"/><rect x="170" y="82" width="4" height="24" fill="#e5cfae"/><path d="M178 70h14v22h-14z" fill="#8fd3b6"/><rect x="176" y="90" width="18" height="5" rx="2" fill="#7fc8a9"/><rect x="178" y="95" width="3" height="11" fill="#5fa887"/><rect x="189" y="95" width="3" height="11" fill="#5fa887"/><rect x="152" y="70" width="14" height="3" fill="#ff9aa2"/><rect x="153" y="67" width="12" height="3" fill="#9cc3f0"/><rect x="154" y="64" width="10" height="3" fill="#ffd27a"/>';
   if(f.desk===3) s+='<rect x="126" y="74" width="54" height="7" rx="2" fill="#7a4a2a"/><rect x="128" y="81" width="22" height="25" rx="2" fill="#8f5634"/><path d="M131 89h16M131 97h16" stroke="#6b3f22"/><rect x="170" y="81" width="6" height="25" fill="#6b3f22"/><path d="M176 66q9-6 18 0v26h-18z" fill="#ff9f7a"/><rect x="174" y="88" width="22" height="8" rx="3" fill="#ff7a59"/><rect x="176" y="96" width="3" height="10" fill="#8f5634"/><rect x="191" y="96" width="3" height="10" fill="#8f5634"/><rect x="146" y="64" width="20" height="11" rx="1.5" fill="#cfd8e3"/><rect x="148" y="66" width="16" height="7" fill="#9cc3f0"/><path d="M134 74v-6h6v6z" fill="#cddff5"/><circle cx="135" cy="65" r="2.4" fill="#ff9aa2"/><circle cx="139" cy="64" r="2.4" fill="#ffd27a"/>';
   return s;
 }
-
 function roomSVG(r,i){
   let s=`<svg class="bg" viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="${WALL[i]}"/>`;
   for(let x=0;x<200;x+=18) s+=`<rect x="${x}" width="8" height="100" fill="#fff" opacity=".2"/>`;
   s+='<rect x="82" y="15" width="36" height="35" rx="4" fill="#8f5634"/><rect x="85" y="18" width="30" height="29" rx="2" fill="#d4f0fa"/><path d="M85 34h30" stroke="#8f5634" stroke-width="2"/><path d="M100 18v29" stroke="#8f5634" stroke-width="2"/><path d="M87 21l9 0-9 9z" fill="#fff8"/>';
   s+='<rect y="100" width="200" height="30" fill="#dcaa70"/>';
   for(let x=14;x<200;x+=30) s+=`<path d="M${x} 101v29" stroke="#c38d55"/>`;
-  s+='<rect y="97" width="200" height="4" fill="#a86f43"/>';
-  s+=furn(r.f);
-  const d=Math.floor(r.dirt/13);
-  let seed=7+i*31; const rr=()=>(seed=seed*16807%2147483647)/2147483647;
+  s+='<rect y="97" width="200" height="4" fill="#a86f43"/>'+furn(r.f);
+  const d=Math.floor(r.dirt/13); let seed=7+i*31; const rr=()=>(seed=seed*16807%2147483647)/2147483647;
   for(let k=0;k<d;k++) s+=`<ellipse cx="${10+rr()*180}" cy="${104+rr()*22}" rx="${3+rr()*4}" ry="${1.5+rr()*1.5}" fill="#7d6a58" opacity=".45"/>`;
   if(r.dirt>=60) s+='<path d="M0 0l22 0M0 0l0 22M0 0l18 14M0 10q6-2 9-9M0 17q11-2 16-17" stroke="#fff" stroke-width=".9" fill="none" opacity=".9"/>';
   return s+'</svg>';
 }
+function roofSVG(l){
+  if(l===0){let s='<svg viewBox="0 0 720 150" aria-hidden="true"><rect x="520" y="0" width="34" height="46" fill="#b8794a"/><rect x="514" y="0" width="46" height="8" fill="#8f5634"/><polygon points="0,150 92,22 628,22 720,150" fill="#d9644a"/><polygon points="360,22 628,22 720,150 360,150" fill="#0001"/>';
+    for(let x=104;x<628;x+=26){const b=(x-360)*720/536+360;s+=`<path d="M${x} 24L${b} 140" stroke="#c4533b" stroke-width="2"/>`}
+    return s+'<rect x="88" y="16" width="544" height="9" rx="4" fill="#a7432f"/><rect x="0" y="138" width="720" height="12" fill="#a7432f"/></svg>'}
+  if(l===1){let s='<svg viewBox="0 0 720 170" aria-hidden="true"><polygon points="0,170 140,18 580,18 720,170" fill="#50707e"/><polygon points="360,18 580,18 720,170 360,170" fill="#0001"/>';
+    for(let y=34;y<160;y+=14){const k=(y-18)/152,x1=140-140*k,x2=580+140*k;s+=`<path d="M${x1} ${y}H${x2}" stroke="#3f5d6a" stroke-width="2"/>`}
+    s+='<rect x="134" y="12" width="452" height="9" rx="4" fill="#3c5662"/><polygon points="250,170 360,52 470,170" fill="#fff1dc"/><polygon points="236,170 360,40 484,170 470,170 360,56 250,170" fill="#3c5662"/><circle cx="360" cy="104" r="17" fill="#8f5634"/><circle cx="360" cy="104" r="13" fill="#cdeefa"/><path d="M360 91v26M347 104h26" stroke="#8f5634" stroke-width="2"/>';
+    return s+'<rect x="0" y="158" width="720" height="12" fill="#3c5662"/><path d="M0 160q-8-14 6-18M720 160q8-14-6-18" stroke="#3c5662" stroke-width="6" fill="none" stroke-linecap="round"/></svg>'}
+  let s='<svg viewBox="0 0 720 190" aria-hidden="true">';
+  const tower=(x,w,top,cone)=>{let t=`<rect x="${x}" y="${top}" width="${w}" height="${190-top}" fill="#c9b4ea"/><rect x="${x+w/2}" y="${top}" width="${w/2}" height="${190-top}" fill="#0001"/>`;
+    for(let k=0;k<4;k++)t+=`<rect x="${x+k*w/4+3}" y="${top-10}" width="${w/4-6}" height="12" fill="#c9b4ea"/>`;
+    t+=`<polygon points="${x-6},${top-8} ${x+w/2},${top-8-cone} ${x+w+6},${top-8}" fill="#f29cb0"/><polygon points="${x+w/2},${top-8-cone} ${x+w+6},${top-8} ${x+w/2},${top-8}" fill="#0001"/><path d="M${x+w/2} ${top-8-cone}v-16" stroke="#8f5634" stroke-width="3"/><path d="M${x+w/2} ${top-24-cone}l22 6-22 6z" fill="#ff7a59"/>`;
+    t+=`<path d="M${x+w/2-9} ${top+50}v-12a9 9 0 0 1 18 0v12z" fill="#7a5aa6"/>`;return t};
+  s+='<rect x="29" y="96" width="662" height="94" fill="#d8c8f0"/>';
+  for(let x=33;x<690;x+=36)s+=`<rect x="${x}" y="82" width="22" height="16" fill="#d8c8f0"/>`;
+  for(let y=110;y<190;y+=16)s+=`<path d="M29 ${y}H691" stroke="#c4b2e2"/>`;
+  s+=tower(0,96,92,64)+tower(624,96,92,64)+tower(300,120,60,44);
+  return s+'</svg>';
+}
+function shaftHTML(){return S.b.lift===2?'<div class="cab"></div>':''}
+const MSVG={
+  mi:'<svg class="m" viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="77" rx="24" ry="3" fill="#0002"/><rect x="8" y="8" width="44" height="68" rx="6" fill="#ff8f6b"/><rect x="30" y="8" width="22" height="68" rx="6" fill="#0001"/><rect x="12" y="12" width="36" height="12" rx="3" fill="#fff7ec"/><text x="30" y="21.5" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="9" fill="#e2583a">MÌ GÓI</text><rect x="13" y="28" width="34" height="26" rx="4" fill="#3b2a20"/><path d="M19 42h22a11 9 0 0 1-22 0z" fill="#fff"/><path d="M22 42q4-4 8 0t8 0" stroke="#ffd27a" stroke-width="2" fill="none"/><path d="M25 36q-2-3 0-5M31 36q-2-3 0-5" stroke="#fff" stroke-width="1.3" fill="none"/><rect x="20" y="60" width="20" height="8" rx="2" fill="#3b2a20"/><circle cx="44" cy="64" r="3" fill="#5fb98a"/></svg>',
+  nuoc:'<svg class="m" viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="77" rx="24" ry="3" fill="#0002"/><rect x="9" y="4" width="42" height="72" rx="5" fill="#5b9bd5"/><rect x="30" y="4" width="21" height="72" rx="5" fill="#0001"/><rect x="13" y="9" width="26" height="46" rx="3" fill="#e8f6fb"/>'+[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${16+c*8}" y="${13+r*14}" width="5" height="11" rx="2" fill="${['#ff7a59','#5fb98a','#ffd27a'][(r+c)%3]}"/>`).join('')).join('')+'<rect x="42" y="12" width="6" height="16" rx="2" fill="#fff"/><rect x="43" y="32" width="4" height="10" rx="1" fill="#2b2b3a"/><rect x="15" y="62" width="22" height="8" rx="2" fill="#2b2b3a"/></svg>',
+  photo:'<svg class="m" viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="77" rx="26" ry="3" fill="#0002"/><rect x="5" y="6" width="50" height="70" rx="4" fill="#c7a7e8"/><rect x="5" y="6" width="50" height="12" rx="4" fill="#3b2a20"/><text x="30" y="15.5" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="8.5" fill="#ffd27a">PHOTO</text><path d="M24 20h28v56H24z" fill="#ff9aa2"/><path d="M28 20v56M34 20v56M40 20v56M46 20v56" stroke="#e86a8a" stroke-width="1.5"/><rect x="9" y="26" width="12" height="9" rx="2" fill="#2b2b3a"/><circle cx="15" cy="30.5" r="2.8" fill="#9cc3f0"/><rect x="9" y="44" width="12" height="18" rx="2" fill="#fff"/><rect x="10.5" y="46" width="9" height="6" fill="#ffd27a"/><rect x="10.5" y="54" width="9" height="6" fill="#8fd3b6"/></svg>'
+};
 
+/* ---------- trạng thái ---------- */
 const ready=r=>r.f.bed>0&&r.f.desk>0&&r.f.lamp>0;
-const price=r=>40+SLOTS.reduce((a,o)=>a+r.f[o.k]*o.rent,0);
+const price=r=>BASE+SLOTS.reduce((a,o)=>a+r.f[o.k]*o.rent,0);
 const comfort=r=>SLOTS.reduce((a,o)=>a+r.f[o.k],0);
 const vacant=r=>r.open&&ready(r)&&!r.tenant;
 const rentable=r=>vacant(r)&&r.dirt<40&&!r.job;
 const month=()=>Math.floor((S.day-1)/MON)+1, dim=()=>(S.day-1)%MON+1;
+const calM=m=>((m-1+START_M-1)%12)+1, calY=m=>START_Y+Math.floor((m-1+START_M-1)/12);
+const year=calY, quarter=m=>Math.ceil(calM(m)/3);
+const season=()=>SEASON[calM(month())]||null;
+const seasonMul=()=>({8:.6,9:.7,2:2,3:.6})[calM(month())]||1;
 const stars=()=>clamp(Math.ceil(S.rep/20),1,5);
 const adOn=()=>S.ad&&S.ad.until>=S.day?ADS[S.ad.i]:null;
+const occ=()=>S.rooms.filter(r=>r.tenant).length;
+const spd=()=>SPD[S.b.lift];
+const ltl=()=>LTLV[S.lt.lv];
+const staffCount=()=>['letan','don','bv'].filter(k=>S.staff[k]).length;
+const payroll=()=>(S.staff.letan?ltl().pay:0)+(S.staff.don?STAFF[1].pay:0)+(S.staff.bv?STAFF[2].pay:0);
+const roofMul=()=>[1,1.05,1.15][S.b.roof];
 
 function guest(){
   const j=pick(JOBS), ad=adOn();
+  const pat=38*(S.staff.letan?ltl().pat:1);
   return {id:++S.seq,name:pick(NAMES),job:j[0],jn:j[1],skin:pick(SKIN),hair:pick(HAIR),shirt:pick(SHIRT),
-    budget:Math.round((75+rnd(0,50)+S.rep*.6+(ad?ad.bonus:0))/5)*5,months:1+Math.floor(Math.random()*3),pat:38,pmax:38};
+    budget:r50((1500000+rnd(0,1000000)+S.rep*12000+(ad?ad.bonus:0))*roofMul()),months:1+Math.floor(Math.random()*3),pat,pmax:pat,
+    hg:Math.random()<.6?rnd(.85,.95):1};
 }
+const emptyRoom=()=>({open:true,f:{bed:0,desk:0,lamp:0,deco:0},dirt:0,tenant:null,job:null});
 function newGame(){
-  S={v:1,money:350,day:1,t:0,rep:30,ad:null,next:5,seq:0,queue:[],log:[],rooms:[
+  S={v:2,money:7000000,day:1,t:0,rep:30,ad:null,next:5,seq:0,queue:[],log:[],rooms:[
     {open:true,f:{bed:1,desk:1,lamp:1,deco:0},dirt:30,tenant:null,job:null},
-    {open:true,f:{bed:1,desk:1,lamp:1,deco:0},dirt:0,tenant:null,job:null},
-    {open:true,f:{bed:0,desk:0,lamp:0,deco:0},dirt:0,tenant:null,job:null},
-    {open:false,f:{bed:0,desk:0,lamp:0,deco:0},dirt:0,tenant:null,job:null}]};
+    {open:true,f:{bed:1,desk:1,lamp:1,deco:0},dirt:0,tenant:null,job:null},emptyRoom(),Object.assign(emptyRoom(),{open:false})]};
+  fix();
   const g=guest(); g.name='Cô Mây'; g.job='hoa'; g.jn='Hoạ sĩ';
-  S.rooms[0].tenant={g,rent:90,left:2,happy:72,due:0,req:{type:'an',t:16,tot:22,id:++S.seq}};
-  S.queue.push(Object.assign(guest(),{name:'Cậu Bin',job:'sv',jn:'Sinh viên',budget:110}));
+  S.rooms[0].tenant={g,rent:1800000,left:2,happy:72,due:0,req:{type:'an',t:16,tot:22,id:++S.seq}};
+  S.queue.push(Object.assign(guest(),{name:'Cậu Bin',job:'sv',jn:'Sinh viên',budget:2200000}));
   log('Khai trương Nhà trọ Meli! Cô Mây đã ở phòng 101.');
 }
-function log(t){S.log.unshift({d:`T${month()}·N${dim()}`,t});S.log.length=Math.min(S.log.length,30)}
+function fix(){
+  if(S.v!==2){ // bản lưu cũ tính bằng xu: đổi sang VNĐ
+    S.money*=K; S.rooms.forEach(r=>{if(r.tenant){r.tenant.rent*=K;r.tenant.due*=K;r.tenant.g.budget*=K}});
+    S.queue.forEach(g=>g.budget*=K); S.v=2; S.convert=1;
+  }
+  S.stats??={};S.stats.rented??=0;S.stats.served??=0;S.stats.collected??=0;S.stats.ads??=0;S.stats.filed??=0;
+  S.goal??=0; S.m??={earn:0,spend:0,served:0,newT:0,left:0}; S.snd??={fx:true,music:true};
+  S.b??={roof:0,lift:0}; S.staff??={letan:false,don:false,bv:false};
+  S.lt??={sex:'nu',out:'dongphuc',lv:0,owned:['dongphuc']};
+  S.mach??={}; S.tax??={reg:false,yearRev:0,qRev:0,decl:null,paid:0};
+  S.util??={mode:0,last:null}; S.bank??={loan:null,save:0}; S.ev??={}; S.decor??=null;
+  while(S.rooms.length<(2+S.b.roof)*2) S.rooms.push(emptyRoom());
+}
+function log(t){S.log.unshift({d:`${dim()}/${calM(month())}`,t});S.log.length=Math.min(S.log.length,30)}
 
+/* ---------- mục tiêu ---------- */
+const GOALS=[
+  {t:'Cho thuê phòng 102',r:1000000,ok:()=>occ()>=2},
+  {t:'Mua đủ giường, bàn, đèn cho phòng 201',r:1200000,ok:()=>ready(S.rooms[2])},
+  {t:'Đăng ký hộ kinh doanh',r:1000000,ok:()=>S.tax.reg},
+  {t:'Chạy quảng cáo lần đầu',r:600000,ok:()=>S.stats.ads>0},
+  {t:'Phục vụ khách 5 lần',r:1200000,p:()=>[S.stats.served,5],ok:()=>S.stats.served>=5},
+  {t:'Thu tiền phòng lần đầu',r:1000000,ok:()=>S.stats.collected>0},
+  {t:'Thuê nhân viên đầu tiên',r:1500000,ok:()=>staffCount()>0},
+  {t:'Mở một dịch vụ cho khách',r:1500000,ok:()=>MACH.some(m=>S.mach[m.k])},
+  {t:'Nâng cấp một món lên Xinh xắn',r:1600000,ok:()=>S.rooms.some(r=>SLOTS.some(o=>r.f[o.k]>=2))},
+  {t:'Kê khai thuế quý đầu tiên',r:1000000,ok:()=>S.stats.filed>0},
+  {t:'Đạt 3 sao danh tiếng',r:2000000,p:()=>[stars(),3],ok:()=>stars()>=3},
+  {t:'Lễ tân mặc trang phục truyền thống',r:1500000,ok:()=>S.staff.letan&&S.lt.out!=='dongphuc'},
+  {t:'Mở khoá phòng 202',r:3000000,ok:()=>S.rooms[3].open},
+  {t:'4 phòng đều có khách',r:4000000,p:()=>[occ(),4],ok:()=>occ()>=4},
+  {t:'Lên mái Thái',r:5000000,ok:()=>S.b.roof>=1},
+  {t:'Lắp thang cuốn',r:3000000,ok:()=>S.b.lift>=1},
+  {t:'Mở đủ 3 dịch vụ',r:4000000,p:()=>[MACH.filter(m=>S.mach[m.k]).length,3],ok:()=>MACH.every(m=>S.mach[m.k])},
+  {t:'Một phòng toàn đồ Sang trọng',r:6000000,ok:()=>S.rooms.some(r=>SLOTS.every(o=>r.f[o.k]===3))},
+  {t:'Thuê đủ 3 nhân viên',r:4000000,p:()=>[staffCount(),3],ok:()=>staffCount()>=3},
+  {t:'Lắp thang máy',r:6000000,ok:()=>S.b.lift>=2},
+  {t:'Xây lâu đài',r:10000000,ok:()=>S.b.roof>=2},
+  {t:'Đạt 5 sao danh tiếng',r:10000000,p:()=>[stars(),5],ok:()=>stars()>=5}];
+function checkGoals(){
+  while(S.goal<GOALS.length&&GOALS[S.goal].ok()){
+    const g=GOALS[S.goal];S.goal++;S.money+=g.r;sfx('win');
+    toast(`Hoàn thành: ${g.t}! Thưởng ${sv(g.r)}`);log(`Hoàn thành mục tiêu "${g.t}", thưởng ${vnd(g.r)}.`);
+    if(S.goal===GOALS.length) setTimeout(()=>toast('Bạn đã có nhà trọ trong mơ!'),3200);
+  }
+}
+let tt;function toast(m,bad){const e=$('toast');e.textContent=m;e.classList.toggle('bad',!!bad);e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3400)}
+
+/* ---------- âm thanh (Web Audio, không cần file) ---------- */
+let AC=null,FX,MU,mStep=0,mNext=0;
+function unlock(){
+  if(AC){if(AC.state==='suspended')AC.resume();return}
+  try{AC=new(window.AudioContext||window.webkitAudioContext)();FX=AC.createGain();MU=AC.createGain();FX.connect(AC.destination);MU.connect(AC.destination);setVol();mNext=AC.currentTime+.2;setInterval(music,200)}catch(_){AC=null}
+}
+function setVol(){if(AC){FX.gain.value=S.snd.fx?1:0;MU.gain.value=S.snd.music?.55:0}}
+function tone(f,d,type,v,w,slide,dest){
+  const t=AC.currentTime+(w||0),o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(dest||FX);o.start(t);o.stop(t+d+.05);
+}
+function noise(d,v,freq,w){
+  const t=AC.currentTime+(w||0),b=AC.createBuffer(1,Math.floor(AC.sampleRate*d),AC.sampleRate),c=b.getChannelData(0);
+  for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(FX);s.start(t);
+}
+const SFX={
+  bell:()=>{tone(1319,.7,'sine',.14);tone(2637,.4,'sine',.04)},
+  coin:()=>{tone(988,.09,'square',.05);tone(1319,.3,'square',.05,.08)},
+  pop:()=>tone(520,.14,'sine',.14,0,880),
+  sweep:()=>{noise(.22,.3,2600);noise(.22,.3,2000,.28)},
+  sign:()=>{noise(.35,.12,4200);noise(.3,.1,3600,.45)},
+  win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.32,'triangle',.11,i*.11)),
+  sad:()=>tone(440,.4,'triangle',.08,0,294),
+  click:()=>{tone(1800,.04,'square',.06);noise(.08,.15,3000,.05)},
+  tap:()=>tone(760,.05,'sine',.05)};
+function sfx(n){if(AC&&S.snd.fx&&AC.state==='running')try{SFX[n]()}catch(_){}}
+const MEL=[0,null,4,7,9,null,7,4,2,null,4,null,0,null,null,null,4,null,7,9,12,null,9,7,4,null,2,4,0,null,null,null],BASS=[0,-3,-7,-5];
+function music(){
+  if(!AC||AC.state!=='running')return;
+  if(!S.snd.music||document.hidden||ui.paused){mNext=AC.currentTime+.2;return}
+  while(mNext<AC.currentTime+.6){
+    const st=mStep%32,n=MEL[st],w=Math.max(0,mNext-AC.currentTime);
+    if(n!=null)tone(523.25*2**(n/12),.45,'triangle',.045,w,0,MU);
+    if(st%8===0)tone(130.81*2**(BASS[st/8|0]/12),1.3,'sine',.07,w,0,MU);
+    mStep++;mNext+=.32;
+  }
+}
+const SPK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#3b2a20"/>',SON=SPK+'<path d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11" stroke="#3b2a20" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',SOFF=SPK+'<path d="M16 9l5 6M21 9l-5 6" stroke="#e2583a" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+/* ---------- tiền ---------- */
 function pop(el,txt,bad){
-  const b=(el||$('money')).getBoundingClientRect(), p=document.createElement('div');
+  const b=(el||$('moneyp')).getBoundingClientRect(), p=document.createElement('div');
   p.className='pop'+(bad?' bad':''); p.textContent=txt;
-  p.style.left=(b.left+b.width/2-20)+'px'; p.style.top=(b.top+4)+'px';
+  p.style.left=(b.left+b.width/2-24)+'px'; p.style.top=(b.top+4)+'px';
   document.body.appendChild(p); setTimeout(()=>p.remove(),1150);
 }
 const roomEl=i=>document.querySelector(`.room[data-r="${i}"]`);
-function earn(n,i){S.money+=n;pop(i==null?null:roomEl(i),'+'+n+' xu')}
+function revenue(n){S.m.earn+=n;S.tax.yearRev+=n;S.tax.qRev+=n}
+function earn(n,i,el){S.money+=n;revenue(n);sfx('coin');pop(el||(i==null?null:roomEl(i)),'+'+sv(n))}
+function spend(n){S.money-=n;S.m.spend+=n}
 
 function leave(i,why){
   const r=S.rooms[i],tn=r.tenant;
-  if(tn.due>0){S.money+=tn.due;log(`${tn.g.name} trả nốt ${tn.due} xu tiền phòng.`)}
+  if(tn.due>0){S.money+=tn.due;revenue(tn.due);log(`${tn.g.name} trả nốt ${vnd(tn.due)} tiền phòng.`)}
   log(`${tn.g.name} rời phòng ${ROOMNO[i]}: ${why}.`);
-  r.tenant=null; r.dirt=Math.max(r.dirt,70); ui.sigs={};
+  S.m.left++; r.tenant=null; r.dirt=Math.max(r.dirt,70); ui.sigs={};
 }
 
+/* ---------- vòng thời gian ---------- */
 function newDay(){
   S.day++;
+  // máy dịch vụ
+  const sold={};
   S.rooms.forEach((r,i)=>{
-    const tn=r.tenant; if(!tn) return;
+    const tn=r.tenant; if(!tn||tn.home) return;
     r.dirt=clamp(r.dirt+9,0,100);
-    tn.happy=clamp(tn.happy+(comfort(r)-4)*.9-(r.dirt>=60?4:0),0,100);
+    let dh=(comfort(r)-4)*.9-(r.dirt>=60?4:0);
+    if(i>=4) dh+=[-.6,.5,1][S.b.lift]; else if(i>=2) dh+=[0,.3,.6][S.b.lift];
+    if(S.staff.bv) dh+=.5;
+    MACH.forEach(m=>{const st=S.mach[m.k];if(st&&st.stock>0&&Math.random()<m.use){st.stock--;sold[m.k]=(sold[m.k]||0)+m.price;dh+=.6}});
+    tn.happy=clamp(tn.happy+dh,0,100);
     if(tn.happy<=0){S.rep=clamp(S.rep-8,0,100);leave(i,'không hài lòng nên bỏ đi')}
   });
-  if(S.ad&&S.ad.until<S.day){log(`Hết đợt ${ADS[S.ad.i].n.toLowerCase()}.`);S.ad=null}
-  if(dim()===1){
-    log(`Bắt đầu tháng ${month()}. Chạm túi tiền để thu tiền phòng.`);
-    S.rooms.forEach((r,i)=>{
-      const tn=r.tenant; if(!tn) return;
-      tn.due+=tn.rent; tn.left--;
-      if(tn.left<=0){
-        const np=price(r);
-        if(tn.happy>=50&&np<=tn.g.budget*1.2){tn.left=1+Math.floor(Math.random()*3);tn.g.budget+=10;S.rep=clamp(S.rep+5,0,100);
-          log(`${tn.g.name} gia hạn ${tn.left} tháng`+(np>tn.rent?`, đồng ý giá mới ${np} xu.`:'.'));tn.rent=Math.max(tn.rent,np)}
-        else leave(i,tn.happy<50?'không muốn gia hạn':'chê giá mới đắt');
-      }
-    });
+  Object.entries(sold).forEach(([k,n])=>{S.money+=n;revenue(n);pop(document.querySelector(`.slot[data-k="${k}"]`),'+'+sv(n))});
+  if(S.staff.letan&&S.lt.lv===2) MACH.forEach(m=>{const st=S.mach[m.k];if(st&&st.stock<=0&&S.money>=m.refill){spend(m.refill);st.stock=m.max;log(`Lễ tân tự nhập hàng cho ${m.n.toLowerCase()}.`)}});
+  // trộm
+  if(occ()>0&&Math.random()<.04){
+    if(S.staff.bv){S.rep=clamp(S.rep+3,0,100);toast('Bảo vệ đã đuổi được kẻ trộm!');log('Bảo vệ đuổi được kẻ trộm lẻn vào nhà trọ.');sfx('win')}
+    else{const lost=Math.min(Math.round(S.money*.1/1000)*1000,5000000);S.money-=lost;S.rooms.forEach(r=>{if(r.tenant)r.tenant.happy=clamp(r.tenant.happy-10,0,100)});
+      toast(`Có trộm! Mất ${sv(lost)}. Thuê bảo vệ để phòng tránh.`,1);log(`Kẻ trộm lẻn vào, mất ${vnd(lost)}. Khách thấy không an toàn.`);sfx('sad')}
   }
+  // quá hạn tờ khai thuế
+  const dc=S.tax.decl;
+  if(dc&&S.day>dc.due){dc.late++;if(dc.late===1){dc.fine=TAX.fineLate;toast('Quá hạn nộp tờ khai thuế! Bị phạt và tính tiền chậm nộp.',1);log('Quá hạn nộp tờ khai thuế quý, bị phạt chậm nộp.');sfx('sad')}}
+  if(S.ad&&S.ad.until<S.day){log(`Hết đợt ${ADS[S.ad.i].n.toLowerCase()}.`);S.ad=null}
+  if(dim()===1) newMonth();
+}
+function newMonth(){
+  const m=month();
+  log(`Bắt đầu tháng ${calM(m)}/${calY(m)}. Chạm túi tiền để thu tiền phòng và điện nước.`);
+  // trả lương
+  const pay=payroll();
+  if(pay>0){
+    if(S.money>=pay){spend(pay);log(`Trả lương nhân viên ${vnd(pay)}.`)}
+    else{S.staff={letan:false,don:false,bv:false};log('Không đủ tiền trả lương, nhân viên đã nghỉ việc.');toast('Không đủ tiền trả lương, nhân viên nghỉ việc!',1)}
+  }
+  // hoá đơn điện nước
+  const um=UMODE[S.util.mode];let U={kwh:0,m3:0,cost:0,charge:0};
+  S.rooms.forEach(r=>{const tn=r.tenant;if(!tn)return;
+    const kwh=tn.home?Math.round(rnd(10,25)):Math.round(70+comfort(r)*8+rnd(0,30)),m3=tn.home?1:Math.round(rnd(3,6));
+    const charge=kwh*um.e+m3*um.w;tn.util={kwh,m3,charge};tn.due+=charge;tn.happy=clamp(tn.happy+um.h,0,100);
+    U.kwh+=kwh;U.m3+=m3;U.cost+=kwh*UTIL.ep+m3*UTIL.wp;U.charge+=charge});
+  S.util.last=U;
+  if(U.cost){spend(U.cost);log(`Trả hoá đơn điện ${U.kwh} kWh, nước ${U.m3} m³: ${vnd(U.cost)}. Thu lại của khách ${vnd(U.charge)}.`)}
+  if(um.risk&&U.kwh&&Math.random()<um.risk){S.money-=FINE_UTIL;S.m.spend+=FINE_UTIL;S.rep=clamp(S.rep-5,0,100);sfx('sad');
+    toast(`Khách phản ánh thu tiền điện cao, bị phạt ${sv(FINE_UTIL)}!`,1);log(`Bị phạt ${vnd(FINE_UTIL)} vì thu tiền điện của khách cao hơn quy định.`)}
+  // ngân hàng
+  const L=S.bank.loan;
+  if(L){const p=Math.min(L.pay,L.owe);
+    if(S.money>=p){S.money-=p;S.m.spend+=p;L.owe-=p;L.left--;log(`Trả góp ngân hàng ${vnd(p)}, còn nợ ${vnd(L.owe)}.`);if(L.owe<=0){S.bank.loan=null;log('Đã trả hết khoản vay ngân hàng.');toast('Đã trả hết nợ ngân hàng!')}}
+    else{L.owe=Math.round(L.owe*1.05);S.rep=clamp(S.rep-3,0,100);sfx('sad');toast('Không đủ tiền trả góp, bị phạt quá hạn!',1);log('Quá hạn trả góp ngân hàng, bị phạt 5% dư nợ.')}}
+  if(S.bank.save>0){const it=Math.round(S.bank.save*BANK.save);S.bank.save+=it;log(`Lãi tiết kiệm ${vnd(it)}.`)}
+  // mùa vụ
+  const cm=calM(m),se=SEASON[cm];
+  if(S.decor&&S.decor.until<m)S.decor=null;
+  S.rooms.forEach(r=>{if(r.tenant)r.tenant.home=false});
+  if(cm===2){const keep=S.decor&&S.decor.k==='mai'?45:60;
+    S.rooms.forEach((r,i)=>{const tn=r.tenant;if(!tn)return;
+      if(tn.happy<keep&&Math.random()<.6){leave(i,'về quê ăn Tết rồi ở lại quê luôn')}else{tn.home=true;tn.req=null}});
+    log('Khách về quê ăn Tết, nhà trọ vắng hẳn.')}
+  if(se){toast(`${se.t}: ${se.d}`);log(`${se.t}: ${se.d}`)}
+  S.rooms.forEach((r,i)=>{
+    const tn=r.tenant; if(!tn) return;
+    tn.due+=tn.rent; tn.left--;
+    if(tn.left<=0){
+      const np=price(r);
+      if(tn.happy>=50&&np<=tn.g.budget*1.2){tn.left=1+Math.floor(Math.random()*3);tn.g.budget+=200000;S.rep=clamp(S.rep+5,0,100);
+        log(`${tn.g.name} gia hạn ${tn.left} tháng`+(np>tn.rent?`, đồng ý giá mới ${vnd(np)}.`:'.'));tn.rent=Math.max(tn.rent,np)}
+      else leave(i,tn.happy<50?'không muốn gia hạn':'chê giá mới đắt');
+    }
+  });
+  // thuế theo quý
+  const prev=m-1;
+  if(calM(prev)%3===0){
+    if(S.tax.reg){
+      const yr=S.tax.yearRev,over=yr>TAX.thresh;
+      const vat=over?Math.max(0,Math.round(yr*TAX.vat)-(S.tax.vatA||0)):0, pit=over?Math.max(0,Math.round((yr-TAX.thresh)*TAX.pit)-(S.tax.pitA||0)):0;
+      S.tax.vatA=(S.tax.vatA||0)+vat;S.tax.pitA=(S.tax.pitA||0)+pit;
+      const d=S.tax.decl;
+      if(d){d.q+=` + quý ${quarter(prev)}`;d.rev+=S.tax.qRev;d.yearRev=yr;d.vat+=vat;d.pit+=pit}
+      else S.tax.decl={q:`Quý ${quarter(prev)} năm ${year(prev)}`,rev:S.tax.qRev,yearRev:yr,vat,pit,due:S.day+MON-1,late:0,fine:0};
+      log(`Đến kỳ kê khai thuế ${S.tax.decl.q}. Hạn nộp: hết tháng ${calM(m)}/${calY(m)}.`);toast('Đến kỳ kê khai thuế quý!');
+    }
+    S.tax.qRev=0;
+  }
+  if(calM(prev)===12){S.tax.yearRev=0;S.tax.vatA=0;S.tax.pitA=0}
+  // kiểm tra hộ kinh doanh
+  if(!S.tax.reg&&m>=3&&occ()>=2&&Math.random()<.35){
+    S.money-=TAX.fineReg;S.m.spend+=TAX.fineReg;sfx('sad');
+    toast(`Đoàn kiểm tra: nhà trọ chưa đăng ký hộ kinh doanh, phạt ${sv(TAX.fineReg)}!`,1);log(`Bị phạt ${vnd(TAX.fineReg)} vì kinh doanh nhà trọ chưa đăng ký hộ kinh doanh.`);
+  }
+  const ts=S.rooms.filter(r=>r.tenant);
+  ui.sum={mo:`${calM(m-1)}/${calY(m-1)}`,util:U,...S.m,occ:ts.length,rooms:S.rooms.filter(r=>r.open).length,pay,due:ts.reduce((a,r)=>a+r.tenant.due,0),happy:ts.length?Math.round(ts.reduce((a,r)=>a+r.tenant.happy,0)/ts.length):0,stars:stars()};
+  S.m={earn:0,spend:0,served:0,newT:0,left:0};
 }
 
+function signContract(gid,i,p,auto,hb=0){
+  const g=S.queue.find(q=>q.id===gid),r=S.rooms[i];if(!g||!rentable(r))return false;
+  const ob=S.staff.letan?OUTFITS.find(o=>o.k===S.lt.out).bonus:0;
+  S.queue=S.queue.filter(q=>q.id!==gid);r.tenant={g,rent:p,left:g.months,happy:clamp(65+comfort(r)*2+ob+hb,0,100),due:0,req:null};
+  S.rep=clamp(S.rep+2+(ob?1:0),0,100);S.stats.rented++;S.m.newT++;if(ui.pick===gid)ui.pick=null;
+  log(`${auto?'Lễ tân xếp ':''}${g.name} ký hợp đồng phòng ${ROOMNO[i]}, ${vnd(p)}/tháng.`);
+  ui.sigs={};render();earn(p,i);return true;
+}
 function tick(dt){
   S.t+=dt; if(S.t>=DAY){S.t-=DAY;newDay()}
   for(const g of S.queue) g.pat-=dt;
   const gone=S.queue.filter(g=>g.pat<=0);
-  if(gone.length){gone.forEach(g=>{log(`${g.name} chờ lâu quá nên về.`);S.rep=clamp(S.rep-2,0,100);if(ui.pick===g.id)ui.pick=null});S.queue=S.queue.filter(g=>g.pat>0)}
+  if(gone.length){sfx('sad');gone.forEach(g=>{log(`${g.name} chờ lâu quá nên về.`);S.rep=clamp(S.rep-2,0,100);if(ui.pick===g.id)ui.pick=null});S.queue=S.queue.filter(g=>g.pat>0)}
   S.next-=dt;
   if(S.next<=0){
     const free=S.rooms.filter(vacant).length;
-    if(free>S.queue.length&&S.queue.length<4){S.queue.push(guest());const a=adOn();S.next=(a?a.every:28)*rnd(.7,1.3)}
+    if(free>S.queue.length&&S.queue.length<4){const g=guest();if(calM(month())>=8&&calM(month())<=9&&Math.random()<.5){g.job='sv';g.jn='Sinh viên'}S.queue.push(g);sfx('bell');const a=adOn();S.next=(a?a.every:28)*rnd(.7,1.3)*seasonMul()}
     else S.next=4;
+  }
+  // lễ tân tự xếp phòng
+  if(S.staff.letan){ui.ltT-=dt;if(ui.ltT<=0){ui.ltT=ltl().every;
+    for(const g of S.queue){if(g.id===ui.pick)continue;
+      const lim=g.budget*(1+ltl().over),cands=S.rooms.map((r,i)=>({r,i})).filter(x=>rentable(x.r)&&price(x.r)<=lim).sort((a,b)=>price(b.r)-price(a.r));
+      if(cands.length){sfx('sign');signContract(g.id,cands[0].i,price(cands[0].r),1);break}}}}
+  // nhân viên dọn dẹp
+  if(S.staff.don&&!S.rooms.some(r=>r.job&&r.job.by)){
+    const i=S.rooms.findIndex(r=>r.open&&r.dirt>=40&&!r.job);
+    if(i>=0){const t=3*spd();S.rooms[i].job={type:'don',t,tot:t,id:++S.seq,by:'nv'}}
   }
   S.rooms.forEach((r,i)=>{
     const tn=r.tenant;
     if(r.job){r.job.t-=dt;if(r.job.t<=0)finish(i)}
     if(!tn) return;
-    if(tn.req){tn.req.t-=dt;if(tn.req.t<=0){tn.req=null;tn.happy=clamp(tn.happy-12,0,100);S.rep=clamp(S.rep-1,0,100);log(`${tn.g.name} đợi phục vụ không được, hơi buồn.`)}}
-    else if(!r.job&&Math.random()<dt/24){tn.req={type:Math.random()<.55?'an':'giat',t:22,tot:22,id:++S.seq}}
+    if(tn.req){tn.req.t-=dt;if(tn.req.t<=0){tn.req=null;sfx('sad');tn.happy=clamp(tn.happy-12,0,100);S.rep=clamp(S.rep-1,0,100);log(`${tn.g.name} đợi phục vụ không được, hơi buồn.`)}}
+    else if(!r.job&&!tn.home&&Math.random()<dt/24){tn.req={type:Math.random()<.55?'an':'giat',t:22,tot:22,id:++S.seq}}
   });
+  checkGoals();
 }
-
 function finish(i){
   const r=S.rooms[i],j=r.job,tn=r.tenant; r.job=null;
-  if(j.type==='don'){r.dirt=0;if(tn)tn.happy=clamp(tn.happy+5,0,100);pop(roomEl(i),'Sạch bong')}
-  else if(tn){const c=comfort(r);
-    if(j.type==='an'){earn(15+c,i);tn.happy=clamp(tn.happy+8,0,100)}
-    else{earn(10+Math.round(c/2),i);tn.happy=clamp(tn.happy+6,0,100)}
+  if(j.type==='don'){r.dirt=0;if(tn)tn.happy=clamp(tn.happy+5,0,100);sfx('sweep');pop(roomEl(i),'Sạch bong')}
+  else if(tn){const c=comfort(r);sfx('pop');S.stats.served++;S.m.served++;
+    if(j.type==='an'){earn(50000+c*5000,i);tn.happy=clamp(tn.happy+8,0,100)}
+    else{earn(30000+c*3000,i);tn.happy=clamp(tn.happy+6,0,100)}
     S.rep=clamp(S.rep+1,0,100)}
 }
-
 function bubble(i,type,el){
   const r=S.rooms[i],tn=r.tenant;
-  if(type==='thu'){earn(tn.due,i);log(`Thu ${tn.due} xu tiền phòng ${ROOMNO[i]}.`);tn.due=0;return}
+  if(type==='thu'){if(!tn||!tn.due)return;earn(tn.due,i);S.stats.collected++;log(`Thu ${vnd(tn.due)} tiền phòng ${ROOMNO[i]}.`);tn.due=0;return}
   if(r.job){pop(el,'Đang bận',1);return}
-  if(type==='don'){r.job={type,t:2.5,tot:2.5,id:++S.seq};return}
-  if(tn&&tn.req&&tn.req.type===type){tn.req=null;r.job={type,t:2,tot:2,id:++S.seq}}
+  const t=(type==='don'?2.5:2)*spd();
+  if(type==='don'){r.job={type,t,tot:t,id:++S.seq};return}
+  if(tn&&tn.req&&tn.req.type===type){tn.req=null;r.job={type,t,tot:t,id:++S.seq}}
 }
 
-/* ---------- render ---------- */
+/* ---------- vẽ ---------- */
 function roomHTML(r,i){
   let h=roomSVG(r,i)+`<span class="num">P.${ROOMNO[i]}</span>`;
-  if(!r.open) return h+`<div class="lock">${IC.lock}<span>Mở khoá phòng</span><span>600 xu</span></div>`;
+  if(!r.open) return h+`<div class="lock">${IC.lock}<span>Mở khoá phòng</span><span>${sv(UNLOCK)}</span></div>`;
   const tn=r.tenant,b=[];
   if(tn){h+=`<div class="who">${chibi(tn.g)}</div>`;
     if(tn.due>0) b.push(`<button class="bub" data-b="thu" aria-label="Thu tiền phòng">${IC.thu}</button>`);
     if(tn.req) b.push(`<button class="bub" data-b="${tn.req.type}" aria-label="${tn.req.type==='an'?'Phục vụ ăn uống':'Giặt đồ'}">${IC[tn.req.type]}<svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" pathLength="100" style="animation-duration:${tn.req.tot}s;animation-delay:-${(tn.req.tot-tn.req.t).toFixed(2)}s"/></svg></button>`);
   }
-  if(r.dirt>=40&&!r.job) b.push(`<button class="bub" data-b="don" aria-label="Dọn vệ sinh">${IC.don}</button>`);
+  if(r.dirt>=40&&!r.job&&!S.staff.don) b.push(`<button class="bub" data-b="don" aria-label="Dọn vệ sinh">${IC.don}</button>`);
   if(b.length) h+=`<div class="bubs">${b.join('')}</div>`;
-  if(r.job) h+=`<div class="job">${{don:'Đang dọn phòng…',an:'Đang mang đồ ăn…',giat:'Đang giặt đồ…'}[r.job.type]}<div class="pb"><i style="animation-duration:${r.job.tot}s;animation-delay:-${(r.job.tot-r.job.t).toFixed(2)}s"></i></div></div>`;
-  if(!ready(r)){const miss=SLOTS.slice(0,3).filter(o=>!r.f[o.k]).map(o=>o.n.toLowerCase()).join(', ');h+=`<div class="need">Cần mua: ${miss}</div>`}
+  if(r.job){const by=r.job.by;h+=(by?`<div class="cleaner">${chibi(STAFFG.don)}</div>`:'')+`<div class="job">${{don:by?'Nhân viên đang dọn…':'Đang dọn phòng…',an:'Đang mang đồ ăn…',giat:'Đang giặt đồ…'}[r.job.type]}<div class="pb"><i style="animation-duration:${r.job.tot}s;animation-delay:-${(r.job.tot-r.job.t).toFixed(2)}s"></i></div></div>`}
+  if(!ready(r)){const miss=SLOTS.slice(0,3).filter(o=>!r.f[o.k]).map(o=>o.n.toLowerCase()).join(', ');h+=`<div class="need"><span class="nl">Cần mua: ${miss}</span><span class="ns">Cần mua đồ</span></div>`}
   else if(tn){const c=tn.happy>=60?'#5fb98a':tn.happy>=30?'#f2b134':'#e2583a';h+=`<div class="tag"><span>${tn.g.name}</span><span class="hb"><i style="width:${tn.happy}%;background:${c}"></i></span></div>`}
-  else h+=`<div class="tag"><span>${r.dirt>=40?'Cần dọn trước':'Sẵn sàng · '+price(r)+' xu'}</span></div>`;
+  else h+=`<div class="tag"><span>${r.dirt>=40?'Cần dọn trước':'Sẵn sàng · '+sv(price(r))}</span></div>`;
   return h;
 }
+function buildHouse(){
+  const F=2+S.b.roof;let h='';
+  for(let f=F;f>=1;f--){const a=(f-1)*2;h+=`<div class="floor">${[a,a+1].map(i=>`<div class="room" data-r="${i}" role="button" tabindex="0" aria-label="Phòng ${ROOMNO[i]}"></div>`).join('')}</div>`}
+  $('floors').innerHTML=h;$('roof').innerHTML=roofSVG(S.b.roof);
+  $('frame').className='frame r'+S.b.roof;$('shaft').className='shaft s'+S.b.lift;$('shaft').innerHTML=shaftHTML();
+  $('shaft').setAttribute('aria-label',LIFT[S.b.lift].n);ui.sigs={};
+}
+function deskHTML(){
+  const lt=S.staff.letan;
+  return `<svg viewBox="0 0 120 110" aria-hidden="true">${lt?`<g transform="translate(2 8) scale(.78)">${chibi(MELI,1)}</g><g transform="translate(54 8) scale(.78)">${chibi(ltLook())}</g>`:`<g transform="translate(30 8) scale(.78)">${chibi(MELI,1)}</g>`}<rect x="4" y="66" width="112" height="10" rx="3" fill="#8f5634"/><rect x="8" y="74" width="104" height="36" fill="#b8794a"/><rect x="60" y="74" width="52" height="36" fill="#0001"/><rect x="24" y="82" width="72" height="16" rx="4" fill="#fff7ec"/><text x="60" y="94.5" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11" fill="#8f5634">Lễ tân</text><path d="M92 66a7 7 0 0 1 14 0z" fill="#f2c94c"/><rect x="91" y="65" width="16" height="2" fill="#d6a52c"/><circle cx="99" cy="58" r="1.6" fill="#d6a52c"/></svg>`;
+}
+const evCost=a=>a.per?a.per*Math.max(1,S.rooms.filter(r=>r.tenant).length):a.cost;
+const DECOR={
+  lantern:'<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M2 4h56" stroke="#8f5634" stroke-width="2"/>'+[10,30,50].map((x,k)=>`<line x1="${x}" y1="4" x2="${x}" y2="${12+k%2*6}" stroke="#8f5634"/><g transform="translate(${x} ${22+k%2*6})"><ellipse rx="8" ry="10" fill="${['#e2583a','#f2b134','#e2583a'][k]}"/><path d="M-8 0h16M0-10v20" stroke="#fff6" /><rect x="-3" y="9" width="6" height="3" fill="#d6a52c"/><path d="M0 12v6" stroke="#d6a52c"/></g>`).join('')+'</svg>',
+  tree:'<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2 6 22h8L4 38h32L26 22h8z" fill="#3f9a62"/><rect x="17" y="38" width="6" height="8" fill="#8f5634"/><path d="M20 0l2 4h-4z" fill="#f2c94c"/><circle cx="14" cy="30" r="2" fill="#e2583a"/><circle cx="25" cy="20" r="2" fill="#f2c94c"/><circle cx="27" cy="33" r="2" fill="#9cc3f0"/><circle cx="17" cy="16" r="1.8" fill="#e2583a"/></svg>',
+  mai:'<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M14 46h22l-3-10H17z" fill="#c0392b"/><path d="M25 36C24 24 18 18 10 12M25 36c2-12 8-18 16-24M24 26c-4-4-4-10-2-16" stroke="#6b4226" stroke-width="2" fill="none"/>'+[[10,12],[16,17],[41,12],[34,18],[22,10],[20,20],[31,25],[13,8],[38,7]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#f6c443"/><circle cx="${x}" cy="${y}" r="1" fill="#e2583a"/>`).join('')+'<rect x="30" y="30" width="6" height="9" fill="#e2583a"/></svg>'};
 function render(){
-  $('money').textContent=Math.floor(S.money).toLocaleString('vi-VN');
-  $('date').textContent=`Tháng ${month()} · Ngày ${dim()}`;
+  $('money').textContent=sv(S.money);$('moneyp').title=vnd(S.money);
+  $('date').textContent=`Tháng ${calM(month())}/${calY(month())} · Ngày ${dim()}`;
   $('dbar').style.width=(S.t/DAY*100)+'%';
   const st=stars(); $('stars').innerHTML='★'.repeat(st)+'<b>'+'★'.repeat(5-st)+'</b>';
-  const paused=ui.paused||ui.sheet; document.body.classList.toggle('paused',paused);
+  document.body.classList.toggle('paused',ui.paused||ui.sheet);
   $('house').classList.toggle('picking',ui.pick!=null);
   S.rooms.forEach((r,i)=>{
-    const tn=r.tenant,sig=JSON.stringify([r.open,r.f,Math.floor(r.dirt/13),r.dirt>=40,r.dirt>=60,r.job&&r.job.id,tn&&[tn.g.id,tn.due>0,tn.req&&tn.req.id,Math.round(tn.happy/5)],price(r)]);
-    const el=roomEl(i); el.classList.toggle('ok',rentable(r)); el.classList.toggle('no',!rentable(r));
+    const el=roomEl(i); if(!el) return;
+    const tn=r.tenant,sig=JSON.stringify([r.open,r.f,Math.floor(r.dirt/13),r.dirt>=40,r.dirt>=60,r.job&&r.job.id,tn&&[tn.g.id,tn.due>0,tn.req&&tn.req.id,Math.round(tn.happy/5)],price(r),S.staff.don]);
+    el.classList.toggle('ok',rentable(r)); el.classList.toggle('no',!rentable(r));
     if(ui.sigs['r'+i]!==sig){ui.sigs['r'+i]=sig;el.innerHTML=roomHTML(r,i)}
   });
   const qs=JSON.stringify([S.queue.map(g=>g.id),ui.pick]);
   if(ui.sigs.q!==qs){ui.sigs.q=qs;
-    $('queue').innerHTML=S.queue.length?S.queue.map(g=>`<button class="g${ui.pick===g.id?' sel':''}" data-g="${g.id}" aria-label="Khách ${g.name}">${chibi(g)}<div class="pat"><i style="animation-duration:${g.pmax}s;animation-delay:-${(g.pmax-g.pat).toFixed(2)}s"></i></div></button>`).join(''):'<div class="empty">Sảnh đang vắng khách.</div>'}
+    $('queue').innerHTML=S.queue.length?S.queue.map(g=>`<button class="g${ui.pick===g.id?' sel':''}" data-g="${g.id}" aria-label="Khách ${g.name}">${chibi(g)}<div class="pat"><i style="animation-duration:${g.pmax}s;animation-delay:-${(g.pmax-g.pat).toFixed(2)}s"></i></div></button>`).join(''):'<div class="empty">Sảnh vắng khách.</div>'}
+  const busy=S.rooms.some(r=>r.job&&r.job.by),ds=JSON.stringify([S.staff,S.lt,busy]);
+  if(ui.sigs.d!==ds){ui.sigs.d=ds;$('desk').innerHTML=deskHTML();$('staffs').innerHTML=(S.staff.don&&!busy?chibi(STAFFG.don):'')+(S.staff.bv?chibi(STAFFG.bv):'')}
+  const ms=JSON.stringify([S.mach,stars()>=3]);
+  if(ui.sigs.m!==ms){ui.sigs.m=ms;$('svc').innerHTML=MACH.map(m=>{const st=S.mach[m.k];
+    return st?`<button class="slot" data-act="mach" data-k="${m.k}" aria-label="${m.n}">${MSVG[m.k]}<span class="st"><i style="width:${st.stock/m.max*100}%;background:${st.stock>m.max*.25?'#5fb98a':'#e2583a'}"></i></span>${st.stock<=0?`<span class="bub" aria-hidden="true">${IC.box}</span>`:''}</button>`
+      :`<button class="slot lk" data-act="mach" data-k="${m.k}" aria-label="Mở khoá ${m.n}">${MSVG[m.k]}<span>${m.stars&&stars()<m.stars?'Cần '+m.stars+' sao':'Mở · '+sv(m.cost)}</span></button>`}).join('')}
   const a=adOn(), as=JSON.stringify([a&&S.ad.until,S.day]);
   if(ui.sigs.ad!==as){ui.sigs.ad=as;
     $('ad').innerHTML=a?`<p><b>${a.n}</b> còn ${S.ad.until-S.day+1} ngày.</p><div class="adbar"><i style="width:${(S.ad.until-S.day+1)/a.days*100}%"></i></div>`:'<p>Chưa chạy quảng cáo. Khách tự tìm đến rất chậm.</p>'}
+  const T=S.tax,ts=JSON.stringify([T.reg,Math.round(T.yearRev/1e5),T.decl&&[T.decl.q,T.decl.late]]);
+  if(ui.sigs.tx!==ts){ui.sigs.tx=ts;
+    $('taxcard').innerHTML=(T.reg?'<p><b>Đã đăng ký hộ kinh doanh.</b></p>':'<div class="warn">Chưa đăng ký hộ kinh doanh, có thể bị phạt khi kiểm tra.</div>')+
+      `<p style="margin:0">Doanh thu năm ${year(month())}: <b>${sv(T.yearRev)}</b> / ngưỡng ${sv(TAX.thresh)}</p><div class="bigbar"><i style="width:${Math.min(100,T.yearRev/TAX.thresh*100)}%"></i></div>`+
+      (T.decl?`<div class="${T.decl.late?'warn':'ok'}">Tờ khai ${T.decl.q}: ${T.decl.late?'đã quá hạn':'chờ nộp'}</div>`:'')}
+  const se=season(),ek=se&&se.k+calY(month()),es=JSON.stringify([ek,ek&&S.ev[ek],S.decor]);
+  if(ui.sigs.se!==es){ui.sigs.se=es;const el=$('season');el.hidden=!se;
+    if(se)el.innerHTML=`<b>${se.t}</b><span>${se.d}</span>${se.act?(S.ev[ek]?'<span class="odds">Đã làm năm nay</span>':`<button class="btn" data-act="ev">${se.act.n} · ${sv(evCost(se.act))}</button>`):''}`;
+    $('decor').innerHTML=S.decor?DECOR[S.decor.k]:''}
   const hs=hint(); if(ui.sigs.h!==hs){ui.sigs.h=hs;$('hint').innerHTML=IC.bulb+'<span></span>';$('hint').lastChild.textContent=hs}
   const ls=S.log.length+S.log[0]?.t; if(ui.sigs.l!==ls){ui.sigs.l=ls;$('log').innerHTML=S.log.slice(0,8).map(l=>`<li><b>${l.d}</b> ${l.t}</li>`).join('')}
+  const g=GOALS[S.goal],pr=g&&g.p?g.p():null,gs=JSON.stringify([S.goal,pr]);
+  if(ui.sigs.g!==gs){ui.sigs.g=gs;
+    $('goal').innerHTML=g?`<b>Mục tiêu ${S.goal+1}/${GOALS.length}</b><span>${g.t}${pr?` (${Math.min(pr[0],pr[1])}/${pr[1]})`:''}</span><span class="rw">+${sv(g.r)}</span>${pr?`<span class="gbar"><i style="width:${Math.min(100,pr[0]/pr[1]*100)}%"></i></span>`:''}`:'<b>Đã xong mọi mục tiêu!</b><span>Tiếp tục làm đẹp nhà trọ trong mơ của bạn.</span>'}
+  const on=S.snd.fx||S.snd.music;$('snd').innerHTML=on?SON:SOFF;$('snd').setAttribute('aria-label',on?'Tắt âm thanh':'Bật âm thanh');
   $('pause').innerHTML=ui.paused?IC.play:IC.pause; $('pause').setAttribute('aria-label',ui.paused?'Chơi tiếp':'Tạm dừng');
 }
 function hint(){
   if(ui.paused) return 'Đang tạm dừng. Chạm nút phát để chơi tiếp.';
   if(ui.pick!=null) return 'Chọn một phòng đang sáng viền để cho khách thuê.';
   const R=S.rooms;
+  if(S.tax.decl) return `Đến kỳ kê khai thuế ${S.tax.decl.q}. Bấm "Thuế" để nộp tờ khai${S.tax.decl.late?' (đã quá hạn!)':''}.`;
   if(R.some(r=>r.tenant&&r.tenant.due>0)) return 'Đầu tháng rồi! Chạm túi tiền trên phòng để thu tiền.';
   if(R.some(r=>r.tenant&&r.tenant.req)) return 'Khách đang gọi phục vụ. Chạm bong bóng trước khi vòng đỏ hết.';
-  if(S.queue.length&&R.some(rentable)) return 'Có khách ở quầy lễ tân. Chạm vào khách để xếp phòng.';
-  if(R.some(r=>r.dirt>=40)) return 'Có phòng bị bẩn. Chạm cây chổi để dọn vệ sinh.';
+  if(S.queue.length&&R.some(rentable)&&!S.staff.letan) return 'Có khách ở quầy lễ tân. Chạm vào khách để xếp phòng.';
+  if(MACH.some(m=>S.mach[m.k]&&S.mach[m.k].stock<=0)) return 'Máy dịch vụ hết hàng. Chạm vào máy để nhập thêm.';
+  if(R.some(r=>r.dirt>=40)&&!S.staff.don) return 'Có phòng bị bẩn. Chạm cây chổi để dọn vệ sinh.';
   if(R.some(r=>r.open&&!ready(r))) return 'Chạm phòng trống để mua giường, bàn, đèn cơ bản.';
+  if(!S.tax.reg&&month()>=2) return 'Bấm "Thuế" để đăng ký hộ kinh doanh, tránh bị phạt.';
   if(!adOn()&&!S.queue.length) return 'Chạy quảng cáo để khách đến nhanh hơn.';
-  return 'Chạm vào phòng để nâng cấp nội thất và tăng giá thuê.';
+  return 'Nâng cấp nội thất, nhà và dịch vụ để tăng giá thuê.';
 }
 
-/* ---------- sheets ---------- */
+/* ---------- bảng chọn ---------- */
 function open(html){ui.sheet=true;$('sheet').innerHTML=html;$('scrim').hidden=false;$('sheet').querySelector('button')?.focus()}
-function close(){ui.sheet=false;$('scrim').hidden=true;ui.sigs={}}
+function close(){claim();ui.sheet=false;$('scrim').hidden=true;ui.sigs={}}
 const X='<button class="ib" data-act="close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="#3b2a20" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
-const dots=n=>`<span class="lv">${[1,2,3].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span>`;
+const dots=(n,m=3)=>`<span class="lv">${Array.from({length:m},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</span>`;
+const buyBtn=(act,cost,label,attrs='',cls='')=>`<button class="btn ${cls}" data-act="${act}" ${attrs} ${S.money<cost?'disabled':''}>${label} · ${sv(cost)}</button>`;
 
 function openRoom(i){
   const r=S.rooms[i],tn=r.tenant;
-  if(!r.open){open(`<div class="sh"><h2>Phòng ${ROOMNO[i]}</h2>${X}</div><p>Mở thêm phòng mới để đón nhiều khách hơn.</p><button class="btn" data-act="unlock" data-r="${i}" ${S.money<600?'disabled':''}>Mở khoá · 600 xu</button>`);return}
+  if(!r.open){open(`<div class="sh"><h2>Phòng ${ROOMNO[i]}</h2>${X}</div><p>Mở thêm phòng mới để đón nhiều khách hơn.</p>${buyBtn('unlock',UNLOCK,'Mở khoá',`data-r="${i}"`)}`);return}
   let h=`<div class="sh"><h2>Phòng ${ROOMNO[i]}</h2>${X}</div>`;
   if(tn){const c=tn.happy>=60?'#5fb98a':tn.happy>=30?'#f2b134':'#e2583a';
-    h+=`<div class="tenant">${chibi(tn.g)}<div><b>${tn.g.name}</b> · ${tn.g.jn}<br><small>Giá thuê ${tn.rent} xu/tháng · còn ${tn.left} tháng</small><div class="hb" style="width:100%;height:9px;margin-top:6px;background:#f1e4d3"><i style="width:${tn.happy}%;background:${c}"></i></div><small>Hài lòng ${Math.round(tn.happy)}/100</small></div></div>`;
+    h+=`<div class="tenant">${chibi(tn.g)}<div><b>${tn.g.name}</b> · ${tn.g.jn}<br><small>Giá thuê ${vnd(tn.rent)}/tháng · còn ${tn.left} tháng</small><div class="hb" style="width:100%;height:9px;margin-top:6px;background:#f1e4d3"><i style="width:${tn.happy}%;background:${c}"></i></div><small>Hài lòng ${Math.round(tn.happy)}/100${tn.home?' · đang về quê ăn Tết':''}</small>${tn.util?`<small>Điện nước tháng trước: ${tn.util.kwh} kWh, ${tn.util.m3} m³, thu ${vnd(tn.util.charge)}</small>`:''}</div></div>`;
     const a=[];
-    if(tn.due>0) a.push(`<button class="btn green" data-act="bub" data-r="${i}" data-b="thu">${IC.thu} Thu ${tn.due} xu</button>`);
+    if(tn.due>0) a.push(`<button class="btn green" data-act="bub" data-r="${i}" data-b="thu">${IC.thu} Thu ${sv(tn.due)}</button>`);
     if(tn.req) a.push(`<button class="btn" data-act="bub" data-r="${i}" data-b="${tn.req.type}">${IC[tn.req.type]} ${tn.req.type==='an'?'Mang đồ ăn':'Giặt đồ'}</button>`);
     if(a.length) h+=`<div class="acts">${a.join('')}</div>`;
   } else h+=`<p>${ready(r)?'Phòng trống, sẵn sàng cho thuê.':'Mua đủ giường, bàn ghế và đèn để cho thuê.'}</p>`;
   h+=`<div class="acts"><button class="btn alt" data-act="bub" data-r="${i}" data-b="don" ${r.dirt<15||r.job?'disabled':''}>${IC.don} Dọn vệ sinh (bẩn ${Math.round(r.dirt)}%)</button></div>`;
-  h+=`<div class="row"><div><b>Giá niêm yết</b><small>Áp dụng khi ký mới hoặc gia hạn hợp đồng</small></div><span class="price">${price(r)} xu</span></div>`;
+  h+=`<div class="row"><div><b>Giá niêm yết</b><small>Áp dụng khi ký mới hoặc gia hạn hợp đồng</small></div><span class="price">${vnd(price(r))}</span></div>`;
   h+=SLOTS.map(o=>{const lv=r.f[o.k],c=o.cost[lv];
-    return `<div class="row"><div><b>${o.n}</b>${dots(lv)}<small>${LV[lv]}${lv<3?` → ${LV[lv+1]}, giá phòng +${o.rent} xu`:''}</small></div>${lv<3?`<button class="btn${lv?'':' green'}" data-act="buy" data-r="${i}" data-k="${o.k}" ${S.money<c?'disabled':''}>${lv?'Nâng cấp':'Mua'} · ${c}</button>`:'<b>Tối đa</b>'}</div>`}).join('');
+    return `<div class="row"><div><b>${o.n}</b>${dots(lv)}<small>${LV[lv]}${lv<3?` → ${LV[lv+1]}, giá phòng +${sv(o.rent)}`:''}</small></div>${lv<3?buyBtn('buy',c,lv?'Nâng cấp':'Mua',`data-r="${i}" data-k="${o.k}"`,lv?'':'green'):'<b>Tối đa</b>'}</div>`}).join('');
   open(h);
 }
 function openContract(gid,i){
-  const g=S.queue.find(q=>q.id===gid),r=S.rooms[i],p=price(r),cut=p>g.budget;
-  const rent=cut?g.budget:p;
-  open(`<div class="sh"><h2>Hợp đồng thuê phòng</h2>${X}</div>
-  <div class="tenant">${chibi(g)}<div><b>${g.name}</b> · ${g.jn}<br><small>Muốn ở ${g.months} tháng · trả tối đa ${g.budget} xu/tháng</small></div></div>
-  <div class="contract"><b>Nhà trọ Meli</b><dl><dt>Bên thuê</dt><dd>${g.name}</dd><dt>Phòng</dt><dd>${ROOMNO[i]}</dd><dt>Giá thuê</dt><dd>${rent} xu/tháng</dd><dt>Thời hạn</dt><dd>${g.months} tháng</dd><dt>Trả trước</dt><dd>Tháng đầu, ${rent} xu</dd></dl>
-  <div class="sig"><div>Chủ trọ<em id="s1">Meli</em></div><div>Bên thuê<em id="s2">${g.name}</em></div></div></div>
-  ${cut?`<div class="warn">Giá phòng ${p} xu hơi cao với ${g.name}. Giảm còn ${g.budget} xu thì khách đồng ý.</div>`:''}
-  <div class="acts"><button class="btn" data-act="sign" data-g="${gid}" data-r="${i}" data-p="${rent}">${cut?'Giảm giá và ký':'Ký hợp đồng'}</button><button class="btn alt" data-act="close">Để sau</button></div>`);
+  const g=S.queue.find(q=>q.id===gid),r=S.rooms[i],p=price(r),b=g.budget,hg=g.hg||1;
+  const doc=rent=>`<div class="contract"><b>${S.tax.reg?'Hộ kinh doanh ':''}Nhà trọ Meli</b><dl><dt>Bên thuê</dt><dd>${g.name}</dd><dt>Phòng</dt><dd>${ROOMNO[i]}</dd><dt>Giá thuê</dt><dd>${rent}</dd><dt>Thời hạn</dt><dd>${g.months} tháng</dd><dt>Điện nước</dt><dd>${UMODE[S.util.mode].n}</dd></dl>
+  <div class="sig"><div>Chủ trọ<em id="s1">Meli</em></div><div>Bên thuê<em id="s2">${g.name}</em></div></div></div>`;
+  const btn=(c,rent,odds,label,cls='')=>`<button class="btn ${cls}" data-act="sign" data-g="${gid}" data-r="${i}" data-p="${rent}" data-c="${c}" data-o="${odds}">${label} · ${vnd(rent)}${odds<1?` <span class="odds">(${Math.round(odds*100)}% đồng ý)</span>`:''}</button>`;
+  let h=`<div class="sh"><h2>Hợp đồng thuê phòng</h2>${X}</div>
+  <div class="tenant">${chibi(g)}<div><b>${g.name}</b> · ${g.jn}<br><small>Muốn ở ${g.months} tháng · trả tối đa ${vnd(b)}/tháng</small></div></div>`;
+  if(p>b*1.3){
+    h+=doc(vnd(b)+'/tháng')+`<div class="warn">Giá phòng ${vnd(p)} quá cao với ${g.name}. Khách chỉ đồng ý nếu giảm còn ${vnd(b)}.</div><div class="acts">${btn('cut',b,1,'Giảm giá và ký')}<button class="btn alt" data-act="close">Để sau</button></div>`;
+  } else {
+    const offer=Math.min(p,r50(Math.min(p,b)*hg));
+    if(offer>=p){h+=doc(vnd(p)+'/tháng')+`<div class="ok">${g.name} đồng ý giá niêm yết.</div><div class="acts">${btn('ok',p,1,'Ký hợp đồng')}<button class="btn alt" data-act="close">Để sau</button></div>`}
+    else{const mid=r50((p+offer)/2),lt=S.staff.letan&&S.lt.lv>=1;
+      h+=doc('Đang thương lượng')+`<div class="bargain"><p>${g.name}: "Giá ${vnd(p)} hơi cao, ${vnd(offer)} được không chủ trọ?"</p></div>
+      <div class="acts col">${btn('ok',offer,1,'Đồng ý giá khách','green')}${btn('half',mid,lt?.8:.7,'Chia đôi')}${btn('hold',p,p<=b?.45:.15,'Giữ giá')}<button class="btn alt" data-act="close">Để sau</button></div>
+      <p class="note">Đồng ý giá khách thì khách vui hơn. Mặc cả thất bại thì khách bỏ đi.${lt?' Lễ tân có kinh nghiệm giúp chia đôi dễ thành công hơn.':''}</p>`}
+  }
+  open(h);
+}
+function openUtil(){
+  const L=S.util.last,n=S.rooms.filter(r=>r.tenant).length;
+  let h=`<div class="sh"><h2>Tiền điện nước</h2>${X}</div><p>Meli trả hoá đơn cho điện lực và công ty nước đầu mỗi tháng, rồi thu lại của từng phòng cùng tiền phòng. Đang có ${n} phòng có khách.</p>`;
+  h+=L&&L.cost?`<div class="stats"><div><small>Điện tháng trước</small><b>${L.kwh} kWh</b></div><div><small>Nước tháng trước</small><b>${L.m3} m³</b></div><div><small>Meli trả</small><b>${sv(L.cost)}</b></div><div><small>Thu của khách</small><b>${sv(L.charge)}</b></div><div><small>${L.charge>=L.cost?'Lãi':'Bù'}</small><b>${sv(Math.abs(L.charge-L.cost))}</b></div></div>`:'<p>Chưa có hoá đơn nào. Hoá đơn đầu tiên tính vào đầu tháng sau.</p>';
+  h+='<h3>Cách thu của khách</h3>'+UMODE.map((m,k)=>`<div class="row"><div><b>${m.n}</b><small>${m.e||m.w?`Điện ${vnd(m.e)}/kWh · Nước ${vnd(m.w)}/m³`:'Không thu điện nước'}. ${m.d}</small></div>${S.util.mode===k?'<b>Đang dùng</b>':`<button class="btn alt" data-act="umode" data-k="${k}">Chọn</button>`}</div>`).join('');
+  h+=`<p class="note">Giá trong game là mức mô phỏng (Meli trả ${vnd(UTIL.ep)}/kWh, ${vnd(UTIL.wp)}/m³), không phải biểu giá thật. Theo báo chí, Nghị định 133/2026 phạt 20–30 triệu đồng nếu chủ trọ thu tiền điện cao hơn quy định; trong game mức phạt là ${vnd(FINE_UTIL)}.</p>`;
+  open(h);
+}
+function loanOk(k){const st=stars();return k===0||(k===1&&st>=2)||(k===2&&st>=3&&S.tax.reg)}
+function openBank(){
+  const B=S.bank,L=B.loan;
+  let h=`<div class="sh"><h2>Ngân hàng</h2>${X}</div>`;
+  h+='<h3>Vay trả góp</h3>';
+  if(L)h+=`<div class="row"><div><b>Đang vay ${vnd(L.p)}</b><small>Còn nợ ${vnd(L.owe)} · trả ${vnd(L.pay)}/tháng · còn ${L.left} kỳ</small></div>${buyBtn('repay',L.owe,'Tất toán')}</div>`;
+  else h+=`<p>Lãi ${BANK.rate*100}%/tháng, trả góp đều trong ${BANK.term} tháng. Tiền giải ngân không tính là doanh thu.</p>`+BANK.loans.map((o,k)=>{const owe=Math.round(o.p*(1+BANK.rate*BANK.term));
+    return `<div class="row"><div><b>Vay ${sv(o.p)}</b><small>Trả ${vnd(Math.ceil(owe/BANK.term/1000)*1000)}/tháng, tổng ${vnd(owe)}${o.need?' · cần '+o.need:''}</small></div>${loanOk(k)?`<button class="btn" data-act="loan" data-k="${k}">Vay</button>`:'<b>Chưa đủ điều kiện</b>'}</div>`}).join('');
+  h+=`<h3>Gửi tiết kiệm</h3><div class="row"><div><b>Sổ tiết kiệm</b><small>Lãi ${BANK.save*100}%/tháng, cộng đầu mỗi tháng. Rút lúc nào cũng được.</small></div><span class="price">${vnd(B.save)}</span></div>
+  <div class="acts">${[10e6,50e6].map(v=>`<button class="btn alt" data-act="dep" data-k="${v}" ${S.money<v?'disabled':''}>Gửi ${sv(v)}</button>`).join('')}<button class="btn alt" data-act="dep" data-k="all" ${S.money<=0?'disabled':''}>Gửi hết</button><button class="btn green" data-act="wd" ${B.save<=0?'disabled':''}>Rút hết</button></div>
+  <p class="note">Không trả góp đúng hạn sẽ bị phạt 5% dư nợ và giảm danh tiếng. Lãi suất là mức trong game, không phải lãi suất thật của ngân hàng.</p>`;
+  open(h);
 }
 function openAds(){
   const a=adOn();
   open(`<div class="sh"><h2>Chạy quảng cáo</h2>${X}</div>${a?`<div class="warn">Đang chạy ${a.n.toLowerCase()}, chạy gói mới sẽ thay gói cũ.</div>`:''}`+
-    ADS.map((o,k)=>`<div class="adopt"><div><b>${o.n}</b><br><small>${o.d} ${o.days} ngày.</small></div><button class="btn" data-act="ad" data-k="${k}" ${S.money<o.cost?'disabled':''}>${o.cost} xu</button></div>`).join(''));
+    ADS.map((o,k)=>{const blk=o.reg&&!S.tax.reg;return `<div class="adopt"><div><b>${o.n}</b><br><small>${o.d} ${o.days} ngày.</small></div><button class="btn" data-act="ad" data-k="${k}" ${S.money<o.cost||blk?'disabled':''}>${blk?'Cần đăng ký':sv(o.cost)}</button></div>`}).join(''));
+}
+function openBuild(){
+  const R=S.b.roof,L=S.b.lift,nr=ROOF[R+1],nl=LIFT[L+1];
+  const ok=n=>!n||!n.need||(n.need==='lift1'?S.b.lift>=1:S.b.roof>=1);
+  open(`<div class="sh"><h2>Nâng cấp nhà trọ</h2>${X}</div>
+  <h3>Mái nhà ${dots(R+1)}</h3><p>Hiện tại: <b>${ROOF[R].n}</b>. ${ROOF[R].d}.</p>
+  ${nr?`<div class="adopt"><div><b>${nr.n}</b><br><small>${nr.d}${ok(nr)?'':' Cần lắp thang cuốn trước.'}</small></div>${ok(nr)?buyBtn('roof',nr.cost,'Xây'):'<b>Chưa mở</b>'}</div>`:'<div class="ok">Nhà trọ đã thành lâu đài!</div>'}
+  <h3>Cầu thang ${dots(L+1)}</h3><p>Hiện tại: <b>${LIFT[L].n}</b>. ${LIFT[L].d}.</p>
+  ${nl?`<div class="adopt"><div><b>${nl.n}</b><br><small>${nl.d}.${ok(nl)?'':' Cần lên mái Thái trước.'}</small></div>${ok(nl)?buyBtn('lift',nl.cost,'Lắp'):'<b>Chưa mở</b>'}</div>`:'<div class="ok">Đã có thang máy.</div>'}
+  <p class="note">Chi phí xây dựng là mức trong game.</p>`);
+}
+function openStaff(){
+  const L=ltl(),lt=S.staff.letan;
+  let h=`<div class="sh"><h2>Nhân viên</h2>${X}</div><p>Lương trả tự động đầu mỗi tháng. Tổng lương hiện tại: <b>${vnd(payroll())}/tháng</b>.</p>`;
+  h+=`<h3>Lễ tân</h3><div class="ltprev">${chibi(ltLook())}<div><b>${L.n}</b> · ${S.lt.sex==='nam'?'Nam':'Nữ'} · ${OUTFITS.find(o=>o.k===S.lt.out).n}<br><small>${L.d}</small><small>Lương ${vnd(L.pay)}/tháng</small></div></div>
+  <div class="acts">${lt?'<button class="btn alt" data-act="fire" data-k="letan">Cho nghỉ</button>':`<button class="btn green" data-act="hire" data-k="letan">Thuê lễ tân</button>`}<button class="btn alt" data-act="lt">Tuỳ chỉnh lễ tân</button></div>`;
+  h+=STAFF.slice(1).map(s=>`<h3>${s.n}</h3><div class="adopt wide">${chibi(STAFFG[s.k])}<div><small>${s.d}.</small><small>Lương ${vnd(s.pay)}/tháng</small></div>${S.staff[s.k]?`<button class="btn alt" data-act="fire" data-k="${s.k}">Cho nghỉ</button>`:`<button class="btn green" data-act="hire" data-k="${s.k}">Thuê</button>`}</div>`).join('');
+  open(h+'<p class="note">Mức lương là mức trong game, không phải số liệu thị trường.</p>');
+}
+function openLt(){
+  const lt=S.lt,outs=OUTFITS.filter(o=>o.sex==='both'||o.sex===lt.sex);
+  open(`<div class="sh"><h2>Tuỳ chỉnh lễ tân</h2>${X}</div>
+  <div class="ltprev">${chibi(ltLook())}<div><b>${LTLV[lt.lv].n}</b><br><small>${LTLV[lt.lv].d}</small><small>Lương ${vnd(LTLV[lt.lv].pay)}/tháng</small></div></div>
+  <h3>Giới tính</h3><div class="opt">${['nu','nam'].map(s=>`<button class="btn alt${lt.sex===s?' on':''}" data-act="ltsex" data-k="${s}">${s==='nu'?'Nữ':'Nam'}</button>`).join('')}</div>
+  <h3>Trang phục</h3><div class="opt">${outs.map(o=>{const own=lt.owned.includes(o.k);return `<button class="btn alt${lt.out===o.k?' on':''}" data-act="ltout" data-k="${o.k}" ${!own&&S.money<o.cost?'disabled':''}>${o.n}${own?'':' · '+sv(o.cost)}</button>`}).join('')}</div>
+  <p class="note">Trang phục truyền thống làm khách mới vui hơn khi nhận phòng và tăng danh tiếng.${lt.sex==='nam'?' Áo dài nam đi kèm khăn đóng.':''}</p>
+  <h3>Mức độ chuyên nghiệp</h3>${LTLV.map((v,k)=>`<div class="row"><div><b>${v.n}</b>${dots(k+1)}<small>${v.d} Lương ${sv(v.pay)}/tháng.</small></div>${k===lt.lv?'<b>Đang dùng</b>':k<lt.lv?'<button class="btn alt" data-act="ltlv" data-k="'+k+'">Chọn</button>':buyBtn('ltlv',v.train,'Đào tạo',`data-k="${k}"`)}</div>`).join('')}`);
+}
+function openMach(k){
+  const m=MACH.find(x=>x.k===k),st=S.mach[k],need=m.stars&&stars()<m.stars;
+  open(`<div class="sh"><h2>${m.n}</h2>${X}</div><div class="adopt wide">${MSVG[k]}<div><small>${m.d}. Khách trọ tự dùng mỗi ngày, mỗi lần dùng khách vui hơn một chút.</small></div><span></span></div>`+
+    (st?`<div class="row"><div><b>Hàng trong máy</b><small>${st.stock}/${m.max} phần</small></div>${buyBtn('refill',m.refill,'Nhập hàng',`data-k="${k}"`)}</div>`
+      :need?`<div class="warn">Cần đạt ${m.stars} sao danh tiếng để mở.</div>`:`<div class="acts">${buyBtn('buymach',m.cost,'Lắp đặt',`data-k="${k}"`)}</div>`)+'<p class="note">Giá máy và giá bán là mức trong game.</p>');
+}
+function openTax(){
+  const T=S.tax,d=T.decl;
+  let h=`<div class="sh"><h2>Kinh doanh và thuế</h2>${X}</div>`;
+  if(!T.reg){h+=`<div class="form"><b>Hồ sơ đăng ký hộ kinh doanh</b><dl><dt>Tên hộ kinh doanh</dt><dd>Nhà trọ Meli</dd><dt>Ngành nghề</dt><dd>Cho thuê phòng trọ</dd><dt>Chủ hộ</dt><dd>Meli</dd><dt>Lệ phí đăng ký</dt><dd>${vnd(TAX.reg)}</dd><dt>Lệ phí môn bài</dt><dd>Đã bãi bỏ từ 2026</dd></dl></div>
+    <div class="acts">${buyBtn('reg',TAX.reg,'Nộp hồ sơ đăng ký','','green')}</div>
+    <p class="note">Nhà trọ chưa đăng ký có thể bị đoàn kiểm tra phạt ${vnd(TAX.fineReg)} (mức trong game).</p>`;
+  } else {
+    h+=`<p><b>Hộ kinh doanh Nhà trọ Meli</b> đã đăng ký. Kê khai theo quý, hạn nộp là hết tháng đầu của quý sau.</p>
+    <div class="stats"><div><small>Doanh thu năm ${year(month())}</small><b>${sv(T.yearRev)}</b></div><div><small>Ngưỡng chịu thuế</small><b>${sv(TAX.thresh)}/năm</b></div><div><small>Quý này</small><b>${sv(T.qRev)}</b></div></div>`;
+    if(d){const late=Math.round((d.vat+d.pit)*TAX.lateRate*d.late),tot=d.vat+d.pit+d.fine+late;
+      h+=`<div class="form"><b>Tờ khai thuế hộ kinh doanh · ${d.q}</b><dl><dt>Doanh thu trong kỳ</dt><dd>${vnd(d.rev)}</dd><dt>Doanh thu cộng dồn năm</dt><dd>${vnd(d.yearRev)}</dd><dt>Ngưỡng không chịu thuế</dt><dd>${vnd(TAX.thresh)}</dd><dt>Thuế GTGT 5%</dt><dd>${vnd(d.vat)}</dd><dt>Thuế TNCN 5% phần vượt ngưỡng</dt><dd>${vnd(d.pit)}</dd>${d.fine?`<dt>Phạt chậm nộp tờ khai</dt><dd>${vnd(d.fine)}</dd><dt>Tiền chậm nộp (${d.late} ngày)</dt><dd>${vnd(late)}</dd>`:''}<dt class="tot">Tổng phải nộp</dt><dd class="tot">${vnd(tot)}</dd></dl>
+        ${d.vat+d.pit===0?'<p class="note">Doanh thu chưa vượt ngưỡng 500 triệu/năm nên không phải nộp thuế, nhưng vẫn kê khai đúng hạn.</p>':''}</div>
+        <div class="acts"><button class="btn green" data-act="file" data-t="${tot}" ${S.money<tot?'disabled':''}>Ký và nộp tờ khai</button></div>${d.late?'<div class="warn">Tờ khai đã quá hạn.</div>':`<p class="note">Hạn nộp: hết ngày ${dim()+Math.max(0,d.due-S.day)} tháng ${calM(month())}.</p>`}`;
+    } else h+='<div class="ok">Không có tờ khai nào đang chờ. Kỳ kê khai tiếp theo vào đầu quý sau.</div>';
+  }
+  h+='<p class="note">Mô phỏng đơn giản theo quy định từ 2026: doanh thu cho thuê đến 500 triệu/năm không chịu thuế; vượt ngưỡng nộp GTGT 5% và TNCN 5% trên phần vượt. Mức phạt là mức trong game. Không dùng để tính thuế thật.</p>';
+  open(h);
+}
+function openSummary(){
+  const s=ui.sum;ui.sum=null;const lai=s.earn-s.spend;
+  ui.share=`Mình vừa xong tháng ${s.mo} ở Nhà trọ Meli: thu ${vnd(s.earn)}, ${s.occ} phòng có khách, danh tiếng ${'★'.repeat(s.stars)}. Chơi thử nhé: ${LINK}`;
+  sfx('win');
+  open(`<div class="sh"><h2>Tổng kết tháng ${s.mo}</h2>${X}</div>
+  <p>${lai>0?'Tháng này có lãi, Meli vui lắm!':s.spend>0?'Tháng này chi nhiều cho nâng cấp. Phòng đẹp hơn sẽ cho thuê giá cao hơn.':'Tháng đầu còn vắng, chạy quảng cáo để đón thêm khách nhé.'}</p>
+  <div class="stats"><div><small>Thu vào</small><b>${sv(s.earn)}</b></div><div><small>Chi ra</small><b>${sv(s.spend)}</b></div><div><small>${lai>=0?'Lãi':'Lỗ'}</small><b style="color:${lai>=0?'#2f8a5c':'#e2583a'}">${sv(Math.abs(lai))}</b></div>
+  <div><small>Phòng có khách</small><b>${s.occ}/${s.rooms}</b></div><div><small>Khách mới</small><b>${s.newT}</b></div><div><small>Lượt phục vụ</small><b>${s.served}</b></div>
+  <div><small>Hài lòng TB</small><b>${s.happy}/100</b></div><div><small>Lương nhân viên</small><b>${sv(s.pay)}</b></div><div><small>Chờ thu</small><b>${sv(s.due)}</b></div></div>
+  ${s.util&&s.util.cost?`<p class="note">Điện nước: Meli trả ${vnd(s.util.cost)}, thu lại của khách ${vnd(s.util.charge)} (đã cộng vào túi tiền phòng).</p>`:''}
+  ${s.due?'<p>Chạm túi tiền trên các phòng để thu tiền tháng này.</p>':''}
+  <div class="acts"><button class="btn" data-act="share">Chia sẻ kết quả</button><button class="btn alt" data-act="fb">Góp ý cho Meli</button><button class="btn alt" data-act="close">Chơi tiếp</button></div>
+  <textarea id="copyta" hidden readonly aria-label="Nội dung để sao chép"></textarea>`);
+}
+function openFeedback(){
+  open(`<div class="sh"><h2>Góp ý cho Meli</h2>${X}</div>
+  <p>Bạn thấy game thế nào? Chỗ nào khó, chỗ nào muốn thêm? Viết xong bấm sao chép rồi dán vào tin nhắn gửi cho người đã chia sẻ game cho bạn.</p>
+  <textarea id="fbtext" placeholder="Ví dụ: khách đến hơi nhanh, mình muốn thêm phòng tắm…"></textarea>
+  <div class="acts"><button class="btn" data-act="fbcopy">Sao chép góp ý</button><button class="btn alt" data-act="close">Đóng</button></div>
+  <textarea id="copyta" hidden readonly aria-label="Nội dung để sao chép"></textarea>`);
+  $('fbtext').focus();
+}
+function copy(txt,btn){
+  const done=()=>{btn.textContent='Đã sao chép!'},fall=()=>{const ta=$('copyta');ta.hidden=false;ta.value=txt;ta.focus();ta.select();btn.textContent='Hãy sao chép chữ bên dưới'};
+  try{navigator.clipboard.writeText(txt).then(done,fall)}catch(_){fall()}
 }
 function openMenu(confirm){
+  const tg=(k,n)=>`<div class="tg"><span>${n}</span><button class="btn ${S.snd[k]?'green':'alt'}" data-act="tg" data-k="${k}">${S.snd[k]?'Bật':'Tắt'}</button></div>`;
   open(`<div class="sh"><h2>Menu</h2>${X}</div>
+  ${tg('music','Nhạc nền')}${tg('fx','Hiệu ứng âm thanh')}
+  <div class="acts" style="margin-bottom:12px"><button class="btn alt" data-act="fb">Góp ý cho Meli</button></div>
   <div class="card" style="margin-bottom:12px"><b>Chế độ khách</b><p style="margin:4px 0 0;font-size:15px">Tiến trình đang lưu tạm trên trình duyệt này. Đăng nhập bằng email để lưu lâu dài sẽ có ở bản sau.</p></div>
   ${confirm?'<div class="warn">Xoá toàn bộ tiến trình và chơi lại từ đầu?</div><div class="acts"><button class="btn" data-act="reset">Xoá và chơi lại</button><button class="btn alt" data-act="menu">Thôi</button></div>':'<button class="btn alt" data-act="askreset">Chơi lại từ đầu</button>'}`);
 }
 
-/* ---------- events ---------- */
+/* ---------- thu nhập khi vắng mặt ---------- */
+const AWAY_MAX=8*3600, AWAY_RATE=2;
+function checkAway(){
+  const now=Date.now(),last=S.at;S.at=now;
+  if(!last) return;
+  const sec=(now-last)/1000; if(sec<120) return;
+  const h=Math.min(sec,AWAY_MAX)/3600;
+  const items=S.rooms.map((r,i)=>r.tenant?{i,name:r.tenant.g.name,n:Math.round(r.tenant.rent*AWAY_RATE*h/1000)*1000}:null).filter(Boolean);
+  S.rooms.forEach(r=>{if(r.tenant&&!S.staff.don)r.dirt=clamp(r.dirt+Math.min(50,h*12),0,100)});
+  ui.away={sec,items,total:items.reduce((a,x)=>a+x.n,0)};ui.claim=ui.away.total;ui.sigs={};
+}
+const dur=s=>{s=Math.round(s/60);const h=Math.floor(s/60),m=s%60;return (h?h+' giờ ':'')+(m||!h?m+' phút':'')};
+function claim(){if(!ui.claim) return; const n=ui.claim;ui.claim=0;earn(n);log(`Nhận ${vnd(n)} tiền phòng trong lúc vắng mặt.`)}
+function openAway(){
+  const a=ui.away;ui.away=null;
+  open(`<div class="sh"><h2>Chào mừng trở lại!</h2>${X}</div>
+  ${S.convert?'<div class="ok">Game đã đổi đơn vị tiền sang VNĐ. Tiền và giá phòng của bạn được quy đổi tự động.</div>':''}
+  <p>Bạn vắng <b>${dur(a.sec)}</b>${a.sec>AWAY_MAX?' (tính tối đa 8 giờ)':''}. ${a.items.length?'Trong lúc đó khách trọ vẫn trả tiền phòng:':'Lúc đó nhà trọ chưa có khách nên chưa có thu nhập. Cho thuê phòng để lần sau có tiền khi vắng nhé.'}</p>
+  ${a.items.map(x=>`<div class="row"><div><b>Phòng ${ROOMNO[x.i]}</b><small>${x.name}</small></div><span class="price">+${vnd(x.n)}</span></div>`).join('')}
+  ${a.items.length?`<div class="row"><div><b>Tổng cộng</b><small>${S.staff.don?'Nhân viên đã giữ phòng sạch sẽ.':'Các phòng có khách hơi bụi rồi, nhớ dọn nhé.'}</small></div><span class="price" style="color:#2f8a5c">${vnd(a.total)}</span></div>`:''}
+  <div class="acts"><button class="btn green" data-act="claim">${a.items.length?IC.thu+' Nhận '+sv(a.total):'Chơi tiếp'}</button></div>`);
+  S.convert=0;
+}
+
+/* ---------- sự kiện chạm ---------- */
 document.addEventListener('click',e=>{
+  unlock();
   const t=e.target.closest('[data-act],[data-b],[data-g],.room'); if(!t) return;
   if(e.target===$('scrim')) return;
-  const act=t.dataset.act, i=+t.dataset.r;
+  const act=t.dataset.act, i=+t.dataset.r, k=t.dataset.k;
   if(act){
-    if(act==='close') close();
+    if(act==='close'||act==='claim') close();
+    else if(act==='snd'){const on=!(S.snd.fx||S.snd.music);S.snd.fx=S.snd.music=on;setVol();sfx('tap')}
+    else if(act==='tg'){S.snd[k]=!S.snd[k];setVol();sfx('tap');openMenu(false)}
+    else if(act==='share') copy(ui.share,t);
+    else if(act==='fb') openFeedback();
+    else if(act==='fbcopy'){const v=$('fbtext').value.trim();if(!v){$('fbtext').focus();return}copy(`Góp ý Nhà trọ Meli (tháng ${calM(month())}/${calY(month())}): ${v}`,t)}
     else if(act==='menu') openMenu(false);
     else if(act==='askreset') openMenu(true);
-    else if(act==='reset'){newGame();close();save()}
+    else if(act==='reset'){ui.claim=0;newGame();buildHouse();close();save()}
     else if(act==='ads') openAds();
-    else if(act==='ad'){const o=ADS[+t.dataset.k];S.money-=o.cost;S.ad={i:+t.dataset.k,until:S.day+o.days-1};S.next=Math.min(S.next,3);log(`Chạy ${o.n.toLowerCase()} ${o.days} ngày.`);close()}
-    else if(act==='unlock'){S.money-=600;S.rooms[i].open=true;log(`Mở khoá phòng ${ROOMNO[i]}.`);openRoom(i)}
-    else if(act==='buy'){const r=S.rooms[i],o=SLOTS.find(s=>s.k===t.dataset.k),c=o.cost[r.f[o.k]];if(S.money<c)return;S.money-=c;r.f[o.k]++;log(`Phòng ${ROOMNO[i]}: ${o.n.toLowerCase()} lên ${LV[r.f[o.k]].toLowerCase()}.`);openRoom(i)}
+    else if(act==='build') openBuild();
+    else if(act==='staff') openStaff();
+    else if(act==='tax') openTax();
+    else if(act==='util') openUtil();
+    else if(act==='bank') openBank();
+    else if(act==='umode'){S.util.mode=+k;sfx('tap');log(`Đổi cách thu điện nước: ${UMODE[+k].n.toLowerCase()}.`);openUtil()}
+    else if(act==='loan'){if(S.bank.loan||!loanOk(+k))return;const p=BANK.loans[+k].p,owe=Math.round(p*(1+BANK.rate*BANK.term));S.bank.loan={p,owe,pay:Math.ceil(owe/BANK.term/1000)*1000,left:BANK.term};S.money+=p;sfx('coin');log(`Vay ngân hàng ${vnd(p)}, trả góp ${BANK.term} tháng.`);toast(`Đã nhận ${sv(p)} tiền vay`);openBank()}
+    else if(act==='repay'){const L=S.bank.loan;if(!L||S.money<L.owe)return;S.money-=L.owe;S.bank.loan=null;sfx('win');log(`Tất toán khoản vay, trả ${vnd(L.owe)}.`);openBank()}
+    else if(act==='dep'){const v=k==='all'?Math.max(0,S.money):+k;if(v<=0||S.money<v)return;S.money-=v;S.bank.save+=v;sfx('coin');log(`Gửi tiết kiệm ${vnd(v)}.`);openBank()}
+    else if(act==='wd'){const v=S.bank.save;if(v<=0)return;S.money+=v;S.bank.save=0;sfx('coin');log(`Rút tiết kiệm ${vnd(v)}.`);openBank()}
+    else if(act==='ev'){const se=season();if(!se||!se.act)return;const ek=se.k+calY(month()),a=se.act,c=evCost(a);if(S.ev[ek]||S.money<c){if(S.money<c)toast('Chưa đủ tiền',1);return}
+      spend(c);S.ev[ek]=1;S.rooms.forEach(r=>{if(r.tenant)r.tenant.happy=clamp(r.tenant.happy+a.h,0,100)});S.rep=clamp(S.rep+(a.rep||1),0,100);if(a.decor)S.decor={k:a.decor,until:month()+1};
+      sfx('win');toast(`${a.n} xong, khách trọ rất vui!`);log(`${se.t}: ${a.n.toLowerCase()}, chi ${vnd(c)}.`)}
+    else if(act==='lt') openLt();
+    else if(act==='mach') openMach(k);
+    else if(act==='ad'){const o=ADS[+k];if(S.money<o.cost)return;spend(o.cost);S.stats.ads++;sfx('bell');S.ad={i:+k,until:S.day+o.days-1};S.next=Math.min(S.next,3);log(`Chạy ${o.n.toLowerCase()} ${o.days} ngày.`);close()}
+    else if(act==='unlock'){if(S.money<UNLOCK)return;spend(UNLOCK);sfx('win');S.rooms[i].open=true;log(`Mở khoá phòng ${ROOMNO[i]}.`);openRoom(i)}
+    else if(act==='buy'){const r=S.rooms[i],o=SLOTS.find(s=>s.k===k),c=o.cost[r.f[o.k]];if(S.money<c)return;spend(c);sfx('pop');r.f[o.k]++;log(`Phòng ${ROOMNO[i]}: ${o.n.toLowerCase()} lên ${LV[r.f[o.k]].toLowerCase()}.`);openRoom(i)}
+    else if(act==='roof'){const n=ROOF[S.b.roof+1];if(!n||S.money<n.cost)return;spend(n.cost);S.b.roof++;if(S.b.roof===2)S.rep=clamp(S.rep+10,0,100);fix();buildHouse();sfx('win');log(`Nhà trọ lên ${n.n.toLowerCase()}, có thêm tầng ${2+S.b.roof}.`);toast(`Nhà trọ đã lên ${n.n}!`);openBuild()}
+    else if(act==='lift'){const n=LIFT[S.b.lift+1];if(!n||S.money<n.cost)return;spend(n.cost);S.b.lift++;buildHouse();sfx('win');log(`Lắp ${n.n.toLowerCase()}.`);toast(`Đã lắp ${n.n.toLowerCase()}!`);openBuild()}
+    else if(act==='hire'){S.staff[k]=true;sfx('bell');log(`Thuê ${k==='letan'?'lễ tân':STAFF.find(s=>s.k===k).n.toLowerCase()}.`);openStaff()}
+    else if(act==='fire'){S.staff[k]=false;log(`Cho ${k==='letan'?'lễ tân':STAFF.find(s=>s.k===k).n.toLowerCase()} nghỉ việc.`);openStaff()}
+    else if(act==='ltsex'){S.lt.sex=k;if(!OUTFITS.some(o=>o.k===S.lt.out&&(o.sex==='both'||o.sex===k)))S.lt.out='dongphuc';sfx('tap');openLt()}
+    else if(act==='ltout'){const o=OUTFITS.find(x=>x.k===k);if(!S.lt.owned.includes(k)){if(S.money<o.cost)return;spend(o.cost);S.lt.owned.push(k);log(`Sắm ${o.n.toLowerCase()} cho lễ tân.`)}S.lt.out=k;sfx('pop');openLt()}
+    else if(act==='ltlv'){const v=LTLV[+k];if(+k>S.lt.lv){if(S.money<v.train)return;spend(v.train);log(`Đào tạo lễ tân lên mức ${v.n.toLowerCase()}.`);sfx('win')}S.lt.lv=+k;openLt()}
+    else if(act==='buymach'){const m=MACH.find(x=>x.k===k);if(S.money<m.cost)return;spend(m.cost);S.mach[k]={stock:m.max};sfx('win');log(`Lắp ${m.n.toLowerCase()}.`);openMach(k)}
+    else if(act==='refill'){const m=MACH.find(x=>x.k===k);if(S.money<m.refill)return;spend(m.refill);S.mach[k].stock=m.max;sfx('pop');log(`Nhập hàng cho ${m.n.toLowerCase()}.`);openMach(k)}
+    else if(act==='reg'){if(S.money<TAX.reg)return;spend(TAX.reg);S.tax.reg=true;sfx('sign');log('Đăng ký hộ kinh doanh Nhà trọ Meli thành công.');toast('Đã đăng ký hộ kinh doanh!');openTax()}
+    else if(act==='file'){const tot=+t.dataset.t;if(S.money<tot)return;spend(tot);S.stats.filed++;sfx('sign');log(`Nộp tờ khai thuế ${S.tax.decl.q}, nộp ${vnd(tot)}.`);S.tax.paid+=tot;S.tax.decl=null;toast('Đã nộp tờ khai thuế!');openTax()}
     else if(act==='bub'){bubble(i,t.dataset.b,t);close()}
     else if(act==='sign'){
-      const gid=+t.dataset.g,p=+t.dataset.p;t.disabled=true;
+      const gid=+t.dataset.g,p=+t.dataset.p,c=t.dataset.c,g=S.queue.find(q=>q.id===gid);if(!g)return close();
+      if(Math.random()>=+t.dataset.o){S.queue=S.queue.filter(q=>q.id!==gid);if(ui.pick===gid)ui.pick=null;S.rep=clamp(S.rep-1,0,100);sfx('sad');toast(`${g.name} không đồng ý và bỏ đi.`,1);log(`Mặc cả không thành, ${g.name} đi tìm trọ khác.`);close();return}
+      document.querySelectorAll('[data-act=sign]').forEach(x=>x.disabled=true);sfx('sign');
       $('s1').classList.add('on');setTimeout(()=>$('s2')?.classList.add('on'),450);
-      setTimeout(()=>{const g=S.queue.find(q=>q.id===gid),r=S.rooms[i];if(!g||!rentable(r)){close();return}
-        S.queue=S.queue.filter(q=>q.id!==gid);r.tenant={g,rent:p,left:g.months,happy:65+comfort(r)*2,due:0,req:null};
-        S.rep=clamp(S.rep+2,0,100);ui.pick=null;log(`${g.name} ký hợp đồng phòng ${ROOMNO[i]}, ${p} xu/tháng.`);close();earn(p,i)},1250);
+      setTimeout(()=>{close();signContract(gid,i,p,0,c==='ok'&&g.hg<1?5:0)},1250);
     }
     return;
   }
@@ -477,17 +1030,17 @@ document.addEventListener('keydown',e=>{
 });
 $('pause').addEventListener('click',()=>{ui.paused=!ui.paused});
 
-/* ---------- boot ---------- */
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.v===1?d:null}catch(_){return null}}
+/* ---------- khởi động ---------- */
+function save(){if(!document.hidden)S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.rooms?d:null}catch(_){return null}}
 function start(data){
-  S=data&&data.v===1?data:(load()||null); if(!S) newGame();
-  [[2,3],[0,1]].forEach((row,k)=>{$(k?'f1':'f2').innerHTML=row.map(i=>`<div class="room" data-r="${i}" role="button" tabindex="0" aria-label="Phòng ${ROOMNO[i]}"></div>`).join('')});
-  $('desk').innerHTML=`<svg viewBox="0 0 112 110" aria-hidden="true"><g transform="translate(26 8) scale(.78)">${chibi(MELI,1)}</g><rect x="4" y="66" width="104" height="10" rx="3" fill="#8f5634"/><rect x="8" y="74" width="96" height="36" fill="#b8794a"/><rect x="56" y="74" width="48" height="36" fill="#0001"/><rect x="22" y="82" width="68" height="16" rx="4" fill="#fff7ec"/><text x="56" y="94.5" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11" fill="#8f5634">Lễ tân</text><path d="M84 66a7 7 0 0 1 14 0z" fill="#f2c94c"/><rect x="83" y="65" width="16" height="2" fill="#d6a52c"/><circle cx="91" cy="58" r="1.6" fill="#d6a52c"/></svg>`;
+  S=data&&data.rooms?data:load(); if(!S) newGame(); else fix();
+  buildHouse();
   window.claude?.hot?.snapshot?.(()=>S);
-  setInterval(save,3000); document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+  checkAway(); if(S.convert&&!ui.away){toast('Game đã đổi đơn vị tiền sang VNĐ.');S.convert=0}
+  setInterval(save,3000); document.addEventListener('visibilitychange',()=>{if(document.hidden){S.at=Date.now();save()}else checkAway()});
   let last=performance.now();
-  const frame=now=>{const dt=Math.min(.5,(now-last)/1000);last=now;if(!ui.paused&&!ui.sheet&&!document.hidden)tick(dt);render();requestAnimationFrame(frame)};
+  const frame=now=>{const dt=Math.min(.5,(now-last)/1000);last=now;if(!ui.paused&&!ui.sheet&&!document.hidden)tick(dt);if(ui.away&&!ui.sheet)openAway();else if(ui.sum&&!ui.sheet)openSummary();render();requestAnimationFrame(frame)};
   requestAnimationFrame(frame);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
