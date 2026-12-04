@@ -358,6 +358,26 @@ body.xmas .lobby{background:linear-gradient(#e9f2f6 0 74%,#c98b62 74%)}
 .dockbg{height:calc(60px + env(safe-area-inset-bottom,0px))!important}
 .dockbg::after{content:none!important}
 }
+/* điện thoại: chữ trong phòng không đè nhau, icon có chữ, nhà rộng hơn */
+.tag i{font-style:normal}.tag .ts{display:none}
+.num{z-index:2}
+@media(max-width:600px){
+.tag .tl{display:none}.tag .ts{display:inline}
+.need{inset:auto 6px 6px!important;padding:1px 6px;font-size:12px}
+.lock{font-size:14px;padding-top:14px}.lock .lt{display:none}.lock svg{width:24px;height:24px}
+.house{margin-inline:0!important}
+.rail{position:fixed!important;left:0!important;right:0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px!important;padding:0 6px;top:auto}
+.rr{bottom:calc(56px + 58px + env(safe-area-inset-bottom,0px))!important}
+.rl{bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
+.rl .fab,.rr .fab,.fab{width:auto;min-height:56px;justify-items:center!important;align-content:center}
+.fab span{position:static;width:auto;height:auto;overflow:visible;clip:auto;border:0;background:none;padding:0;font-size:11.5px}
+.fab svg{width:36px!important;height:36px!important;padding:6px!important}
+.fab.dot::after{right:calc(50% - 22px)}
+.dockbg{height:calc(56px + 118px + env(safe-area-inset-bottom,0px))!important}
+.house{padding-bottom:190px!important}
+.room{aspect-ratio:200/150}
+}
+@media(max-width:360px){.tag{left:4px;right:4px;gap:3px;font-size:11.5px}.tag span{padding:0 4px}.hb{width:20px}.frame{padding:5px;gap:5px}.floor,.levels{gap:5px}}
 </style>
 </head>
 <body>
@@ -1037,7 +1057,7 @@ function bubble(i,type,el){
 /* ---------- vẽ ---------- */
 function roomHTML(r,i){
   let h=roomSVG(r,i)+`<span class="num">P.${ROOMNO[i]}</span>`;
-  if(!r.open) return h+`<div class="lock">${IC.lock}<span>Mở khoá phòng</span><span>${sv(UNLOCK)}</span></div>`;
+  if(!r.open) return h+`<div class="lock">${IC.lock}<span class="lt">Mở khoá phòng</span><span>${sv(UNLOCK)}</span></div>`;
   const tn=r.tenant,b=[];
   if(tn){h+=`<div class="who">${chibi(tn.g)}</div>`;
     if(tn.story) b.push(`<button class="bub" data-b="story" aria-label="${tn.g.name} muốn tâm sự">${IC.story}</button>`);
@@ -1049,7 +1069,7 @@ function roomHTML(r,i){
   if(r.job){const by=r.job.by;h+=(by?`<div class="cleaner">${chibi(STAFFG.don)}</div>`:'')+`<div class="job">${{don:by?'Nhân viên đang dọn…':'Đang dọn phòng…',an:'Đang mang đồ ăn…',giat:'Đang giặt đồ…'}[r.job.type]}<div class="pb"><i style="animation-duration:${r.job.tot}s;animation-delay:-${(r.job.tot-r.job.t).toFixed(2)}s"></i></div></div>`}
   if(!ready(r)){const miss=SLOTS.slice(0,3).filter(o=>!r.f[o.k]).map(o=>o.n.toLowerCase()).join(', ');h+=`<div class="need"><span class="nl">Cần mua: ${miss}</span><span class="ns">Cần mua đồ</span></div>`}
   else if(tn){const c=tn.happy>=60?'#5fb98a':tn.happy>=30?'#f2b134':'#e2583a';h+=`<div class="tag"><span>${tn.g.name}</span><span class="hb"><i style="width:${tn.happy}%;background:${c}"></i></span></div>`}
-  else h+=`<div class="tag"><span>${r.dirt>=40?'Cần dọn trước':'Sẵn sàng · '+sv(price(r))}</span></div>`;
+  else h+=`<div class="tag"><span>${r.dirt>=40?'Cần dọn trước':'<i class="tl">Sẵn sàng</i><i class="ts">Trống</i> · '+sv(price(r))}</span></div>`;
   return h;
 }
 function buildHouse(){
