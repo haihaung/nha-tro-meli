@@ -6,24 +6,25 @@
 <title>Nhà trọ Meli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap&subset=vietnamese" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
 /* VOICE  trò chơi ấm áp, dễ thương, cho mọi lứa tuổi
    IDEA   một ngôi nhà búp bê cắt ngang lớn dần: mái ngói, mái Thái rồi lâu đài, có cầu thang, sảnh lễ tân và góc dịch vụ
    PICTURE chính ngôi nhà là bức tranh, phòng và máy dịch vụ vẽ bằng SVG theo cấp nâng cấp
+   STYLE  2D vẽ tay: viền mực nâu đậm hơi run, nền giấy có hạt, khung bo méo như vẽ bằng bút
    COLOUR nền trời xanh nhạt, khung gỗ ấm, giấy dán tường pastel, điểm nhấn san hô
-   TYPE   Baloo 2 cho tiêu đề và số, Nunito cho chữ, Dancing Script cho chữ ký
+   TYPE   Mali (nét viết tay) cho tiêu đề, số và nút, Nunito cho chữ, Dancing Script cho chữ ký
    LAYOUT máy tính: nhà bên trái, cột thuế, quảng cáo, nhật ký bên phải; điện thoại: thanh trên, nhà, nút công cụ, cột phụ */
-:root{color-scheme:light;--sky:#c4e6ea;--grass:#94cf86;--wood:#b8794a;--wood2:#8f5634;--cream:#fff7ec;--ink:#3b2a20;--soft:#7a6252;--coral:#ff7a59;--coral2:#e2583a;--mint:#5fb98a;--line:#ead9c4}
+:root{color-scheme:light;--sky:#c4e6ea;--grass:#94cf86;--wood:#b8794a;--wood2:#8f5634;--cream:#fff7ec;--ink:#3b2a20;--soft:#7a6252;--coral:#ff7a59;--coral2:#e2583a;--mint:#5fb98a;--line:#ead9c4;--inkl:#4a3022;--paper:#fffaf0;--sk:255px 14px 225px 14px/14px 225px 14px 255px;--sk2:14px 225px 14px 255px/255px 14px 225px 14px;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--sky);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--grain),radial-gradient(120% 60% at 50% 0,#e4f4f1 0,#0000 70%),var(--sky);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 .hud{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:4px solid var(--wood2);padding:8px max(16px,3vw);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.hud h1{font:800 26px/1 "Baloo 2",sans-serif;margin:0 auto 0 0;letter-spacing:-.01em;color:var(--wood2)}
+.hud h1{font:700 26px/1 Mali,sans-serif;margin:0 auto 0 0;letter-spacing:-.01em;color:var(--wood2)}
 .pill{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:800;white-space:nowrap;font-size:15px}
 .pill svg{width:20px;height:20px}
-.money{font:800 19px/1.2 "Baloo 2",sans-serif}
+.money{font:700 19px/1.2 Mali,sans-serif}
 .date{flex-direction:column;align-items:stretch;gap:2px;padding:3px 12px 5px}
 .date .bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.date .bar i{display:block;height:100%;background:var(--coral)}
 .stars{color:#f2b134;letter-spacing:1px}.stars b{color:#e3d3bf;font-weight:800}
@@ -41,7 +42,7 @@ button{font:inherit;color:inherit}
 .house{max-width:720px;margin:0 auto;width:100%}
 .roofwrap{position:relative}
 .roofwrap svg{display:block;width:100%;height:auto}
-.sign{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:1;background:var(--cream);border:3px solid var(--wood2);border-radius:12px;padding:0 16px;font:800 clamp(17px,3.6vw,28px)/1.35 "Baloo 2",sans-serif;color:var(--wood2);white-space:nowrap}
+.sign{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:1;background:var(--cream);border:3px solid var(--wood2);border-radius:12px;padding:0 16px;font:700 clamp(17px,3.6vw,28px)/1.35 Mali,sans-serif;color:var(--wood2);white-space:nowrap}
 .frame{background:var(--wood);margin:0 4%;padding:8px;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;box-shadow:inset 0 -6px 0 #0001}
 .frame.r1{background:#a2704c}.frame.r2{background:#b9a6d9}
 .levels{display:grid;gap:8px}
@@ -61,7 +62,7 @@ button{font:inherit;color:inherit}
 .room .who{position:absolute;left:40%;bottom:7%;height:56%;pointer-events:none}
 .room .who svg,.room .cleaner svg{height:100%;width:auto;display:block}
 .room .cleaner{position:absolute;right:5%;bottom:7%;height:52%;pointer-events:none}
-.num{position:absolute;left:7px;top:6px;background:#fffd;border-radius:8px;padding:0 7px;font:800 13px/1.6 "Baloo 2",sans-serif}
+.num{position:absolute;left:7px;top:6px;background:#fffd;border-radius:8px;padding:0 7px;font:700 13px/1.6 Mali,sans-serif}
 .tag{position:absolute;left:7px;bottom:6px;right:7px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;pointer-events:none}
 .tag span{background:#fffd;border-radius:8px;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hb{flex:none;width:44px;height:7px;background:#fff9;border-radius:4px;overflow:hidden}.hb i{display:block;height:100%}
@@ -103,14 +104,22 @@ button{font:inherit;color:inherit}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:720px;margin:12px auto 0}
 .season{max-width:720px;margin:-2px auto 10px;width:100%;background:#fff6d6;border:2px solid #f2d27a;border-radius:14px;padding:8px 14px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .season[hidden]{display:none}
-.season b{color:#a8741a}.season .btn{margin-left:auto;min-height:40px;padding:6px 12px}
+.season b,.stl{color:#a8741a}.stl{background:none;border:0;padding:0;font-weight:800;cursor:pointer;text-decoration:underline dotted 1.5px;text-underline-offset:3px}.season .btn{margin-left:auto;min-height:40px;padding:6px 12px}
 .decor{position:absolute;top:4px;right:8px;display:flex;gap:4px;pointer-events:none}
 .decor svg{height:54px;width:auto}
 .odds{font-size:13px;opacity:.9;font-weight:700}
 .tools .btn{width:100%;padding-inline:8px}
+.mob{display:none!important}
+.rail{display:none}
+.fab{position:relative;display:grid;justify-items:center;gap:1px;background:none;border:0;padding:0;cursor:pointer;width:58px}
+.fab svg{width:48px;height:48px;padding:9px;background:var(--grain),var(--paper);border:2px solid var(--inkl);border-radius:50% 46% 52% 48%/48% 52% 46% 50%;box-shadow:0 3px 0 var(--inkl);overflow:visible}
+.fab span{font:700 12px/1.2 Mali,sans-serif;background:var(--paper);border:1.5px solid var(--inkl);border-radius:8px;padding:0 4px;white-space:nowrap}
+.fab:active svg{transform:translateY(2px);box-shadow:0 1px 0 var(--inkl)}
+.fab.dot::after{content:"";position:absolute;top:0;right:4px;width:13px;height:13px;border-radius:50%;background:var(--coral2);border:2px solid var(--paper)}
+
 .side{display:grid;gap:14px;padding-bottom:24px}
 .card{background:var(--cream);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
-.card h2{font:800 20px/1.2 "Baloo 2",sans-serif;margin:0 0 8px;color:var(--wood2)}
+.card h2{font:700 20px/1.2 Mali,sans-serif;margin:0 0 8px;color:var(--wood2)}
 .card p{margin:0 0 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:0;background:var(--coral);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--coral2);white-space:nowrap}
 .btn.alt{background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);border:2px solid var(--line)}
@@ -125,8 +134,8 @@ button{font:inherit;color:inherit}
 .scrim[hidden]{display:none}
 .sheet{background:var(--cream);width:min(600px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px;border-top:5px solid var(--wood2)}
 @media(min-width:700px){.scrim{place-items:center}.sheet{border-radius:22px;border:5px solid var(--wood2)}}
-.sheet h2{font:800 26px/1.1 "Baloo 2",sans-serif;margin:0;color:var(--wood2)}
-.sheet h3{font:800 18px/1.2 "Baloo 2",sans-serif;margin:14px 0 4px;color:var(--wood2)}
+.sheet h2{font:700 26px/1.1 Mali,sans-serif;margin:0;color:var(--wood2)}
+.sheet h3{font:700 18px/1.2 Mali,sans-serif;margin:14px 0 4px;color:var(--wood2)}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
 .row small{display:block;color:var(--soft);font-size:13px}
@@ -138,7 +147,7 @@ button{font:inherit;color:inherit}
 .bargain{background:#eef7ff;border-radius:12px;padding:8px 12px;margin:10px 0;font-weight:600}.bargain p{margin:0}
 .opt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .opt .btn{min-height:40px;padding:6px 12px}
-.price{font:800 20px/1.2 "Baloo 2",sans-serif;white-space:nowrap}
+.price{font:700 20px/1.2 Mali,sans-serif;white-space:nowrap}
 .contract,.form{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px}
 .contract{background-image:repeating-linear-gradient(#0000 0 27px,#f1e4d3 27px 28px)}
 .contract dl,.form dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0}
@@ -159,25 +168,51 @@ button{font:inherit;color:inherit}
 .ltprev{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:8px}
 .ltprev svg{width:92px;height:auto}
 .ltprev small,.adopt small{display:block;color:var(--soft);font-size:13px}
-.pop{position:fixed;z-index:60;font:800 18px/1 "Baloo 2",sans-serif;color:#2f8a5c;text-shadow:0 2px 0 #fff;pointer-events:none;animation:up 1.1s ease-out forwards;white-space:nowrap}
+.pop{position:fixed;z-index:60;font:700 18px/1 Mali,sans-serif;color:#2f8a5c;text-shadow:0 2px 0 #fff;pointer-events:none;animation:up 1.1s ease-out forwards;white-space:nowrap}
 .pop.bad{color:var(--coral2)}
 @keyframes up{to{transform:translateY(-42px);opacity:0}}
 .toast{position:fixed;left:50%;top:76px;z-index:70;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#fff;border:3px solid var(--mint);border-radius:16px;padding:10px 18px;font-weight:800;box-shadow:0 6px 0 #0001;transition:.3s;max-width:calc(100% - 32px);text-align:center}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .toast.bad{border-color:var(--coral2)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
-.stats div{background:#fff;border-radius:12px;padding:8px 10px}.stats small{display:block;color:var(--soft);font-size:13px}.stats b{font:800 20px/1.2 "Baloo 2",sans-serif;white-space:nowrap}
+.stats div{background:#fff;border-radius:12px;padding:8px 10px}.stats small{display:block;color:var(--soft);font-size:13px}.stats b{font:700 20px/1.2 Mali,sans-serif;white-space:nowrap}
 textarea{width:100%;min-height:88px;font:16px/1.4 Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:#fff;color:var(--ink)}
 .tg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-weight:700}
 .tg button{min-width:76px}
 .paused .bub,.paused .ring circle,.paused .pat i,.paused .job .pb i,.paused .who,.paused .shaft,.paused .cab{animation-play-state:paused}
 .who{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-2px)}}
-@media(max-width:600px){.tools .btn{font-size:14px}.hud{gap:6px;padding-block:6px}.hud h1{display:none}.pill{padding-inline:9px}.need{inset:26% 5% auto;padding:2px 6px;border-width:1.5px}.hint{font-size:15px;padding:8px 12px}.bub{width:32px;height:32px}.bub svg.ic{width:18px;height:18px}.bub .ring{width:38px;height:38px}.hb{width:30px}.frame{grid-template-columns:minmax(0,1fr) 26px;padding:6px;gap:6px}.levels{gap:6px}.floor{gap:6px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.slot svg.m{height:60px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cab{height:40px}.cab::after{top:24px}}
+
+/* ---- nét vẽ tay ---- */
+.room>svg.bg,#roof svg,.fab svg,.who svg,.cleaner svg,.g svg,.staffs svg,.desk svg,.slot svg.m,.decor svg,.tenant svg,.ltprev svg,.adopt svg{filter:url(#hand)}
+.hud{background:var(--grain),var(--paper);border-bottom:3px solid var(--inkl)}
+.pill,.ib{border:2px solid var(--inkl);border-radius:var(--sk);background:var(--paper)}
+.ib{border-radius:50% 46% 52% 48%/48% 52% 46% 50%}
+.hint,.goal,.season,.card,.tenant,.adopt,.ltprev,.contract,.form,.stats div,.toast,.bargain,.warn,.ok{border:2px solid var(--inkl);border-radius:var(--sk)}
+.goal,.season,.warn,.ok,.bargain{border-radius:var(--sk2)}
+.card,.hint,.tenant,.adopt,.ltprev,.stats div{background-image:var(--grain)}
+.card{box-shadow:3px 4px 0 #4a302226}
+.btn{border:2px solid var(--inkl);border-radius:var(--sk);box-shadow:0 3px 0 var(--inkl);font-family:Mali,Nunito,sans-serif;font-weight:700}
+.btn.alt{background:var(--paper);box-shadow:0 3px 0 var(--inkl);border:2px solid var(--inkl)}
+.btn.green{box-shadow:0 3px 0 var(--inkl)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--inkl)}
+.sheet{background:var(--grain),var(--cream);border-top:3px solid var(--inkl)}
+@media(min-width:700px){.sheet{border:3px solid var(--inkl);border-radius:28px 18px 30px 16px/18px 30px 16px 28px}}
+.frame{outline:2.5px solid var(--inkl);outline-offset:-1px}
+.room,.lobby,.svc,.shaft{box-shadow:inset 0 0 0 3px var(--wood2),inset 0 0 0 4.5px var(--inkl)}
+.sign{border-color:var(--inkl);border-radius:var(--sk);background:var(--grain),var(--cream)}
+.ground{border-top:2.5px solid var(--inkl);box-shadow:none;background:var(--grain),var(--grass)}
+.num,.tag span,.need,.job{border:1.5px solid var(--inkl)}
+.need{border-style:dashed;border-radius:var(--sk2)}
+.bub{border:2px solid var(--inkl);box-shadow:0 2px 0 var(--inkl)}
+.hb,.adbar,.bigbar,.gbar,.date .bar,.slot .st,.pat,.job .pb{outline:1.5px solid var(--inkl)}
+.card h2,.sheet h2,.sheet h3,.hud h1{color:var(--inkl)}
+@media(max-width:600px){.tools{display:none!important}.rail{display:flex;flex-direction:column;gap:8px;position:fixed;z-index:30;bottom:calc(12px + env(safe-area-inset-bottom,0px))}.rl{left:max(3px,env(safe-area-inset-left,0px))}.rr{right:max(3px,env(safe-area-inset-right,0px))}.rl .fab{justify-items:start}.rr .fab{justify-items:end}.fab{width:auto}.fab svg{width:44px;height:44px;padding:8px}.house,.hint,.goal,.season{width:auto;margin-inline:14px}.wrap{padding-bottom:16px}.season .sd{display:none}.season{padding:5px 10px;margin-bottom:8px}.season .btn{min-height:36px;font-size:14px}.goal{padding:5px 10px;font-size:14px;margin-bottom:8px}.goal>span:not(.rw):not(.gbar){flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.goal{flex-wrap:wrap}.hint{font-size:14px;padding:6px 10px;margin-bottom:8px}.hint svg{width:20px;height:20px}.side{display:none}.mob{display:inline-flex!important}.tools{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.tools .btn{font-size:13px;white-space:normal;line-height:1.15;padding:6px 3px;min-height:50px;text-align:center}.tools .btn{font-size:13px}.hud{gap:6px;padding-block:6px}.hud h1{display:none}.pill{padding-inline:9px}.need{inset:26% 5% auto;padding:2px 6px;border-width:1.5px}.hint{font-size:15px;padding:8px 12px}.bub{width:32px;height:32px}.bub svg.ic{width:18px;height:18px}.bub .ring{width:38px;height:38px}.hb{width:30px}.frame{grid-template-columns:minmax(0,1fr) 26px;padding:6px;gap:6px}.levels{gap:6px}.floor{gap:6px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.slot svg.m{height:60px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cab{height:40px}.cab::after{top:24px}}
 @media(prefers-reduced-motion:reduce){.bub,.who,.shaft,.cab{animation:none}.pop{animation-duration:.01s}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header class="hud">
   <h1>Nhà trọ Meli</h1>
   <div class="pill money" id="moneyp" title="Tiền"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#e9a92f"/><circle cx="10" cy="9.4" r="6.6" fill="#ffd45e"/><path d="M7.5 9.5h5M10 7v5" stroke="#c98a1c" stroke-width="1.6" stroke-linecap="round"/></svg><span id="money">0</span></div>
@@ -211,15 +246,19 @@ textarea{width:100%;min-height:88px;font:16px/1.4 Nunito,sans-serif;border:2px s
       <button class="btn alt" data-act="util">Điện nước</button>
       <button class="btn alt" data-act="bank">Ngân hàng</button>
       <button class="btn alt" data-act="tax">Thuế</button>
+      <button class="btn alt mob" data-act="help">Cách chơi</button>
+      <button class="btn alt mob" data-act="logs">Nhật ký</button>
     </div>
   </section>
   <aside class="side">
     <div class="card"><h2>Kinh doanh và thuế</h2><div id="taxcard"></div><button class="btn" data-act="tax">Mở sổ thuế</button></div>
     <div class="card"><h2>Quảng cáo</h2><div id="ad"></div><button class="btn alt" data-act="ads">Chạy quảng cáo</button></div>
-    <div class="card"><h2>Cách chơi</h2><p style="font-size:15px;margin:0">Mua giường, bàn, đèn cho phòng. Chạy quảng cáo để khách tới, chạm khách rồi chọn phòng để ký hợp đồng. Phục vụ ăn uống, giặt đồ, dọn phòng cho khách vui. Đầu tháng thu tiền phòng, trả lương nhân viên. Đăng ký hộ kinh doanh và kê khai thuế mỗi quý. Khi bạn tắt game, khách vẫn trả tiền phòng (tối đa 8 giờ).</p></div>
+    <div class="card"><h2>Cách chơi</h2><p style="font-size:15px;margin:0" id="helptxt">Mua giường, bàn, đèn cho phòng. Chạy quảng cáo để khách tới, chạm khách rồi chọn phòng để ký hợp đồng. Phục vụ ăn uống, giặt đồ, dọn phòng cho khách vui. Đầu tháng thu tiền phòng, trả lương nhân viên. Đăng ký hộ kinh doanh và kê khai thuế mỗi quý. Khi bạn tắt game, khách vẫn trả tiền phòng (tối đa 8 giờ).</p></div>
     <div class="card"><h2>Nhật ký</h2><ul class="log" id="log"></ul></div>
   </aside>
 </main>
+<nav class="rail rl" aria-label="Tính năng ít dùng"><button class="fab" data-act="help" aria-label="Cách chơi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#9cc3f0" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7" fill="none" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#4a3022"/></svg><span>Cách chơi</span></button><button class="fab" data-act="logs" aria-label="Nhật ký"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="#8fd3b6" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 17a3 3 0 0 1 3-3h11" fill="none" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 7.5h6M9 10.5h4" fill="none" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Nhật ký</span></button><button class="fab" data-act="util" aria-label="Điện nước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2 5 13h5l-1 9 7-12h-5z" fill="#ffd45e" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 13q-3 4-1 6t3-2q0-2-2-4" fill="#8cc4ee" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Điện nước</span></button><button class="fab" data-act="bank" aria-label="Ngân hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5z" fill="#ffd27a" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7" fill="none" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M3.5 18.5h17v2.5h-17z" fill="#c7a7e8" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Ngân hàng</span></button></nav>
+<nav class="rail rr" aria-label="Tính năng dùng nhiều"><button class="fab" data-act="tax" aria-label="Thuế"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z" fill="#fff6dd" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 8h6M9 11.5h6M9 15h3.5" fill="none" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Thuế</span></button><button class="fab" data-act="staff" aria-label="Nhân viên"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="#ffdcbd" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M4.5 21q0-8 7.5-8t7.5 8z" fill="#6fa8dc" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 13.5l2 2 2-2" fill="#e2583a" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Nhân viên</span></button><button class="fab" data-act="build" aria-label="Nâng cấp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z" fill="#f29cb0" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 20v-5h4v5" fill="#fff6dd" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M2.5 12 12 3.5 21.5 12" fill="none" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Nâng cấp</span></button><button class="fab" data-act="ads" aria-label="Quảng cáo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h4l9-5v14l-9-5H4z" fill="#ff9f7a" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 14l2 6h3l-2-6" fill="#ffd27a" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 9q2 3 0 6" fill="none" stroke="#4a3022" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Quảng cáo</span></button></nav>
 <div class="toast" id="toast" role="status"></div>
 <div class="scrim" id="scrim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <script>
@@ -283,7 +322,14 @@ const IC={
 };
 
 // nhân vật tí hon: g = {skin,hair,shirt,job,sex,out}
-function chibi(g,apron){
+// thêm viền mực vẽ tay cho các hình có màu đặc
+const INK='#4a3022';
+function ink(svg,w=1.3){return svg.replace(/<(rect|path|circle|ellipse|polygon)\b([^>]*?)(\/?)>/g,(m,t,a,c)=>{
+  if(/\bstroke=|opacity=|class=/.test(a))return m;const f=(a.match(/fill="([^"]*)"/)||[])[1];
+  if(!f||!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(f))return m;const r=(a.match(/\br="([\d.]+)"/)||[])[1];if(r&&+r<2.5)return m;
+  return `<${t}${a} stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"${c}>`})}
+function chibi(g,apron){return ink(chibi0(g,apron),1.2)}
+function chibi0(g,apron){
   const sex=g.sex||(g.job==='gv'||g.job==='may'?'nu':'x');
   let back='',body,legs='<rect x="21" y="70" width="7" height="16" rx="3.5" fill="#5b4636"/><rect x="32" y="70" width="7" height="16" rx="3.5" fill="#5b4636"/>',hat='',extra='';
   body=`<path d="M15 76Q15 50 30 50Q45 50 45 76Z" fill="${g.shirt}"/><path d="M30 50Q45 50 45 76H38Q38 56 30 52Z" fill="#0001"/>`;
@@ -348,7 +394,8 @@ function furn(f){
   if(f.desk===3) s+='<rect x="126" y="74" width="54" height="7" rx="2" fill="#7a4a2a"/><rect x="128" y="81" width="22" height="25" rx="2" fill="#8f5634"/><path d="M131 89h16M131 97h16" stroke="#6b3f22"/><rect x="170" y="81" width="6" height="25" fill="#6b3f22"/><path d="M176 66q9-6 18 0v26h-18z" fill="#ff9f7a"/><rect x="174" y="88" width="22" height="8" rx="3" fill="#ff7a59"/><rect x="176" y="96" width="3" height="10" fill="#8f5634"/><rect x="191" y="96" width="3" height="10" fill="#8f5634"/><rect x="146" y="64" width="20" height="11" rx="1.5" fill="#cfd8e3"/><rect x="148" y="66" width="16" height="7" fill="#9cc3f0"/><path d="M134 74v-6h6v6z" fill="#cddff5"/><circle cx="135" cy="65" r="2.4" fill="#ff9aa2"/><circle cx="139" cy="64" r="2.4" fill="#ffd27a"/>';
   return s;
 }
-function roomSVG(r,i){
+function roomSVG(r,i){return ink(roomSVG0(r,i),1.4)}
+function roomSVG0(r,i){
   let s=`<svg class="bg" viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="${WALL[i]}"/>`;
   for(let x=0;x<200;x+=18) s+=`<rect x="${x}" width="8" height="100" fill="#fff" opacity=".2"/>`;
   s+='<rect x="82" y="15" width="36" height="35" rx="4" fill="#8f5634"/><rect x="85" y="18" width="30" height="29" rx="2" fill="#d4f0fa"/><path d="M85 34h30" stroke="#8f5634" stroke-width="2"/><path d="M100 18v29" stroke="#8f5634" stroke-width="2"/><path d="M87 21l9 0-9 9z" fill="#fff8"/>';
@@ -360,7 +407,8 @@ function roomSVG(r,i){
   if(r.dirt>=60) s+='<path d="M0 0l22 0M0 0l0 22M0 0l18 14M0 10q6-2 9-9M0 17q11-2 16-17" stroke="#fff" stroke-width=".9" fill="none" opacity=".9"/>';
   return s+'</svg>';
 }
-function roofSVG(l){
+function roofSVG(l){return ink(roofSVG0(l),2)}
+function roofSVG0(l){
   if(l===0){let s='<svg viewBox="0 0 720 150" aria-hidden="true"><rect x="520" y="0" width="34" height="46" fill="#b8794a"/><rect x="514" y="0" width="46" height="8" fill="#8f5634"/><polygon points="0,150 92,22 628,22 720,150" fill="#d9644a"/><polygon points="360,22 628,22 720,150 360,150" fill="#0001"/>';
     for(let x=104;x<628;x+=26){const b=(x-360)*720/536+360;s+=`<path d="M${x} 24L${b} 140" stroke="#c4533b" stroke-width="2"/>`}
     return s+'<rect x="88" y="16" width="544" height="9" rx="4" fill="#a7432f"/><rect x="0" y="138" width="720" height="12" fill="#a7432f"/></svg>'}
@@ -381,10 +429,11 @@ function roofSVG(l){
 }
 function shaftHTML(){return S.b.lift===2?'<div class="cab"></div>':''}
 const MSVG={
-  mi:'<svg class="m" viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="77" rx="24" ry="3" fill="#0002"/><rect x="8" y="8" width="44" height="68" rx="6" fill="#ff8f6b"/><rect x="30" y="8" width="22" height="68" rx="6" fill="#0001"/><rect x="12" y="12" width="36" height="12" rx="3" fill="#fff7ec"/><text x="30" y="21.5" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="9" fill="#e2583a">MÌ GÓI</text><rect x="13" y="28" width="34" height="26" rx="4" fill="#3b2a20"/><path d="M19 42h22a11 9 0 0 1-22 0z" fill="#fff"/><path d="M22 42q4-4 8 0t8 0" stroke="#ffd27a" stroke-width="2" fill="none"/><path d="M25 36q-2-3 0-5M31 36q-2-3 0-5" stroke="#fff" stroke-width="1.3" fill="none"/><rect x="20" y="60" width="20" height="8" rx="2" fill="#3b2a20"/><circle cx="44" cy="64" r="3" fill="#5fb98a"/></svg>',
+  mi:'<svg class="m" viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="77" rx="24" ry="3" fill="#0002"/><rect x="8" y="8" width="44" height="68" rx="6" fill="#ff8f6b"/><rect x="30" y="8" width="22" height="68" rx="6" fill="#0001"/><rect x="12" y="12" width="36" height="12" rx="3" fill="#fff7ec"/><text x="30" y="21.5" text-anchor="middle" font-family="Mali,sans-serif" font-weight="800" font-size="9" fill="#e2583a">MÌ GÓI</text><rect x="13" y="28" width="34" height="26" rx="4" fill="#3b2a20"/><path d="M19 42h22a11 9 0 0 1-22 0z" fill="#fff"/><path d="M22 42q4-4 8 0t8 0" stroke="#ffd27a" stroke-width="2" fill="none"/><path d="M25 36q-2-3 0-5M31 36q-2-3 0-5" stroke="#fff" stroke-width="1.3" fill="none"/><rect x="20" y="60" width="20" height="8" rx="2" fill="#3b2a20"/><circle cx="44" cy="64" r="3" fill="#5fb98a"/></svg>',
   nuoc:'<svg class="m" viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="77" rx="24" ry="3" fill="#0002"/><rect x="9" y="4" width="42" height="72" rx="5" fill="#5b9bd5"/><rect x="30" y="4" width="21" height="72" rx="5" fill="#0001"/><rect x="13" y="9" width="26" height="46" rx="3" fill="#e8f6fb"/>'+[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${16+c*8}" y="${13+r*14}" width="5" height="11" rx="2" fill="${['#ff7a59','#5fb98a','#ffd27a'][(r+c)%3]}"/>`).join('')).join('')+'<rect x="42" y="12" width="6" height="16" rx="2" fill="#fff"/><rect x="43" y="32" width="4" height="10" rx="1" fill="#2b2b3a"/><rect x="15" y="62" width="22" height="8" rx="2" fill="#2b2b3a"/></svg>',
-  photo:'<svg class="m" viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="77" rx="26" ry="3" fill="#0002"/><rect x="5" y="6" width="50" height="70" rx="4" fill="#c7a7e8"/><rect x="5" y="6" width="50" height="12" rx="4" fill="#3b2a20"/><text x="30" y="15.5" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="8.5" fill="#ffd27a">PHOTO</text><path d="M24 20h28v56H24z" fill="#ff9aa2"/><path d="M28 20v56M34 20v56M40 20v56M46 20v56" stroke="#e86a8a" stroke-width="1.5"/><rect x="9" y="26" width="12" height="9" rx="2" fill="#2b2b3a"/><circle cx="15" cy="30.5" r="2.8" fill="#9cc3f0"/><rect x="9" y="44" width="12" height="18" rx="2" fill="#fff"/><rect x="10.5" y="46" width="9" height="6" fill="#ffd27a"/><rect x="10.5" y="54" width="9" height="6" fill="#8fd3b6"/></svg>'
+  photo:'<svg class="m" viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="77" rx="26" ry="3" fill="#0002"/><rect x="5" y="6" width="50" height="70" rx="4" fill="#c7a7e8"/><rect x="5" y="6" width="50" height="12" rx="4" fill="#3b2a20"/><text x="30" y="15.5" text-anchor="middle" font-family="Mali,sans-serif" font-weight="800" font-size="8.5" fill="#ffd27a">PHOTO</text><path d="M24 20h28v56H24z" fill="#ff9aa2"/><path d="M28 20v56M34 20v56M40 20v56M46 20v56" stroke="#e86a8a" stroke-width="1.5"/><rect x="9" y="26" width="12" height="9" rx="2" fill="#2b2b3a"/><circle cx="15" cy="30.5" r="2.8" fill="#9cc3f0"/><rect x="9" y="44" width="12" height="18" rx="2" fill="#fff"/><rect x="10.5" y="46" width="9" height="6" fill="#ffd27a"/><rect x="10.5" y="54" width="9" height="6" fill="#8fd3b6"/></svg>'
 };
+for(const k in MSVG)MSVG[k]=ink(MSVG[k],1.3);
 
 /* ---------- trạng thái ---------- */
 const ready=r=>r.f.bed>0&&r.f.desk>0&&r.f.lamp>0;
@@ -711,15 +760,17 @@ function buildHouse(){
   $('frame').className='frame r'+S.b.roof;$('shaft').className='shaft s'+S.b.lift;$('shaft').innerHTML=shaftHTML();
   $('shaft').setAttribute('aria-label',LIFT[S.b.lift].n);ui.sigs={};
 }
-function deskHTML(){
+function deskHTML(){return ink(deskHTML0(),1.3)}
+function deskHTML0(){
   const lt=S.staff.letan;
-  return `<svg viewBox="0 0 120 110" aria-hidden="true">${lt?`<g transform="translate(2 8) scale(.78)">${chibi(MELI,1)}</g><g transform="translate(54 8) scale(.78)">${chibi(ltLook())}</g>`:`<g transform="translate(30 8) scale(.78)">${chibi(MELI,1)}</g>`}<rect x="4" y="66" width="112" height="10" rx="3" fill="#8f5634"/><rect x="8" y="74" width="104" height="36" fill="#b8794a"/><rect x="60" y="74" width="52" height="36" fill="#0001"/><rect x="24" y="82" width="72" height="16" rx="4" fill="#fff7ec"/><text x="60" y="94.5" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11" fill="#8f5634">Lễ tân</text><path d="M92 66a7 7 0 0 1 14 0z" fill="#f2c94c"/><rect x="91" y="65" width="16" height="2" fill="#d6a52c"/><circle cx="99" cy="58" r="1.6" fill="#d6a52c"/></svg>`;
+  return `<svg viewBox="0 0 120 110" aria-hidden="true">${lt?`<g transform="translate(2 8) scale(.78)">${chibi(MELI,1)}</g><g transform="translate(54 8) scale(.78)">${chibi(ltLook())}</g>`:`<g transform="translate(30 8) scale(.78)">${chibi(MELI,1)}</g>`}<rect x="4" y="66" width="112" height="10" rx="3" fill="#8f5634"/><rect x="8" y="74" width="104" height="36" fill="#b8794a"/><rect x="60" y="74" width="52" height="36" fill="#0001"/><rect x="24" y="82" width="72" height="16" rx="4" fill="#fff7ec"/><text x="60" y="94.5" text-anchor="middle" font-family="Mali,sans-serif" font-weight="800" font-size="11" fill="#8f5634">Lễ tân</text><path d="M92 66a7 7 0 0 1 14 0z" fill="#f2c94c"/><rect x="91" y="65" width="16" height="2" fill="#d6a52c"/><circle cx="99" cy="58" r="1.6" fill="#d6a52c"/></svg>`;
 }
 const evCost=a=>a.per?a.per*Math.max(1,S.rooms.filter(r=>r.tenant).length):a.cost;
 const DECOR={
   lantern:'<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M2 4h56" stroke="#8f5634" stroke-width="2"/>'+[10,30,50].map((x,k)=>`<line x1="${x}" y1="4" x2="${x}" y2="${12+k%2*6}" stroke="#8f5634"/><g transform="translate(${x} ${22+k%2*6})"><ellipse rx="8" ry="10" fill="${['#e2583a','#f2b134','#e2583a'][k]}"/><path d="M-8 0h16M0-10v20" stroke="#fff6" /><rect x="-3" y="9" width="6" height="3" fill="#d6a52c"/><path d="M0 12v6" stroke="#d6a52c"/></g>`).join('')+'</svg>',
   tree:'<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2 6 22h8L4 38h32L26 22h8z" fill="#3f9a62"/><rect x="17" y="38" width="6" height="8" fill="#8f5634"/><path d="M20 0l2 4h-4z" fill="#f2c94c"/><circle cx="14" cy="30" r="2" fill="#e2583a"/><circle cx="25" cy="20" r="2" fill="#f2c94c"/><circle cx="27" cy="33" r="2" fill="#9cc3f0"/><circle cx="17" cy="16" r="1.8" fill="#e2583a"/></svg>',
   mai:'<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M14 46h22l-3-10H17z" fill="#c0392b"/><path d="M25 36C24 24 18 18 10 12M25 36c2-12 8-18 16-24M24 26c-4-4-4-10-2-16" stroke="#6b4226" stroke-width="2" fill="none"/>'+[[10,12],[16,17],[41,12],[34,18],[22,10],[20,20],[31,25],[13,8],[38,7]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#f6c443"/><circle cx="${x}" cy="${y}" r="1" fill="#e2583a"/>`).join('')+'<rect x="30" y="30" width="6" height="9" fill="#e2583a"/></svg>'};
+for(const k in DECOR)DECOR[k]=ink(DECOR[k],1.2);
 function render(){
   $('money').textContent=sv(S.money);$('moneyp').title=vnd(S.money);
   $('date').textContent=`Tháng ${calM(month())}/${calY(month())} · Ngày ${dim()}`;
@@ -752,8 +803,9 @@ function render(){
       (T.decl?`<div class="${T.decl.late?'warn':'ok'}">Tờ khai ${T.decl.q}: ${T.decl.late?'đã quá hạn':'chờ nộp'}</div>`:'')}
   const se=season(),ek=se&&se.k+calY(month()),es=JSON.stringify([ek,ek&&S.ev[ek],S.decor]);
   if(ui.sigs.se!==es){ui.sigs.se=es;const el=$('season');el.hidden=!se;
-    if(se)el.innerHTML=`<b>${se.t}</b><span>${se.d}</span>${se.act?(S.ev[ek]?'<span class="odds">Đã làm năm nay</span>':`<button class="btn" data-act="ev">${se.act.n} · ${sv(evCost(se.act))}</button>`):''}`;
+    if(se)el.innerHTML=`<button class="stl" data-act="sinfo">${se.t}</button><span class="sd">${se.d}</span>${se.act?(S.ev[ek]?'<span class="odds">Đã làm năm nay</span>':`<button class="btn" data-act="ev">${se.act.n} · ${sv(evCost(se.act))}</button>`):''}`;
     $('decor').innerHTML=S.decor?DECOR[S.decor.k]:''}
+  const fb=JSON.stringify([!!S.tax.decl,!S.tax.reg&&month()>=2,!adOn()]);if(ui.sigs.fb!==fb){ui.sigs.fb=fb;document.querySelector('.fab[data-act=tax]').classList.toggle('dot',!!S.tax.decl||(!S.tax.reg&&month()>=2))}
   const hs=hint(); if(ui.sigs.h!==hs){ui.sigs.h=hs;$('hint').innerHTML=IC.bulb+'<span></span>';$('hint').lastChild.textContent=hs}
   const ls=S.log.length+S.log[0]?.t; if(ui.sigs.l!==ls){ui.sigs.l=ls;$('log').innerHTML=S.log.slice(0,8).map(l=>`<li><b>${l.d}</b> ${l.t}</li>`).join('')}
   const g=GOALS[S.goal],pr=g&&g.p?g.p():null,gs=JSON.stringify([S.goal,pr]);
@@ -842,6 +894,8 @@ function openBank(){
   <p class="note">Không trả góp đúng hạn sẽ bị phạt 5% dư nợ và giảm danh tiếng. Lãi suất là mức trong game, không phải lãi suất thật của ngân hàng.</p>`;
   open(h);
 }
+function openHelp(){open(`<div class="sh"><h2>Cách chơi</h2>${X}</div><p>${$('helptxt').textContent}</p><p>Mỗi tháng Meli trả hoá đơn điện nước rồi thu lại của khách. Khi ký hợp đồng, khách có thể mặc cả. Cần vốn thì vay ngân hàng, dư tiền thì gửi tiết kiệm. Đón các dịp lễ trong năm để khách vui hơn.</p>`)}
+function openLogs(){open(`<div class="sh"><h2>Nhật ký</h2>${X}</div><ul class="log">${S.log.slice(0,30).map(l=>`<li><b>${l.d}</b> ${l.t}</li>`).join('')}</ul>`)}
 function openAds(){
   const a=adOn();
   open(`<div class="sh"><h2>Chạy quảng cáo</h2>${X}</div>${a?`<div class="warn">Đang chạy ${a.n.toLowerCase()}, chạy gói mới sẽ thay gói cũ.</div>`:''}`+
@@ -974,6 +1028,9 @@ document.addEventListener('click',e=>{
     else if(act==='askreset') openMenu(true);
     else if(act==='reset'){ui.claim=0;newGame();buildHouse();close();save()}
     else if(act==='ads') openAds();
+    else if(act==='help') openHelp();
+    else if(act==='sinfo'){const se=season();if(se)open(`<div class="sh"><h2>${se.t}</h2>${X}</div><p>${se.d}</p>${se.act?`<p>${se.act.n}: khách trọ vui hơn${se.act.decor?', có đồ trang trí ở sảnh':''}.</p>`:''}`)}
+    else if(act==='logs') openLogs();
     else if(act==='build') openBuild();
     else if(act==='staff') openStaff();
     else if(act==='tax') openTax();
