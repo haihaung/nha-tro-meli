@@ -21,6 +21,6 @@ Game quản lý nhà trọ nhẹ nhàng, chơi trên trình duyệt điện tho�
 
 - Toàn bộ game nằm trong một file `index.html` (HTML, CSS, JS thuần, không có bước build).
 - Trạng thái lưu trong `S`, cất ở localStorage khoá `nha-tro-meli-v1`. Bản lưu cũ được nâng cấp trong `fix()`.
-- `const FOOD=false`: bếp và siêu thị đang tắt, giữ code để bật lại sau.
+- `const FOOD=true`: bật bếp, siêu thị và khẩu vị khách. Đổi thành `false` để tắt mà vẫn giữ code.
 - Ưu tiên bản điện thoại (màn hình ≤ 600px). Bản máy tính tạm để nguyên.
 - Thử game: chạy `python3 -m http.server 8123` rồi mở http://localhost:8123/ ở khung điện thoại (375px và 360px).
